@@ -65,7 +65,7 @@
     --bg:#ece6d6; --card:#f6f2e6; --ink:#211d12; --muted:#6d6450;
     --line:#d6cdb4; --line2:#c2b795; --seg:#e4dccb;
     --fos:#186b3d; --fos-ink:#f6f2e6;
-    --ambar:#a16107;
+    --ambar:#8f5606;
     --novo-ink:#7a4a06; --novo-bg:#f3e2b8;
     --visto-ink:#14532d; --visto-bg:#dbe7d3;
     --danger:#a3231b; --ok:#186b3d;
@@ -277,6 +277,23 @@
   .btn:active,.icon:active{transform:translate(1px,1px)}
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
   @media (max-width:560px){ main{padding:14px 12px 50px} }
+
+  /* ===== refinamento UX: alvos 44px, inputs 16px, estados, ritmo ===== */
+  :root{--ease:cubic-bezier(.22,1,.36,1)}
+  html,body{overflow-x:hidden}
+  h1,h2,h3{text-wrap:balance} p{text-wrap:pretty}
+  .icon{width:44px;height:44px}
+  .btn{min-height:44px;transition:border-color .16s var(--ease),background-color .16s var(--ease),transform .12s var(--ease),box-shadow .16s var(--ease)}
+  .btn:active{transform:translate(1px,1px) scale(.99)}
+  .btn:disabled{opacity:.65;cursor:not-allowed}
+  .bloco .acts .btn,.minha .row .btn{min-height:44px;padding:8px 14px}
+  .tab{min-height:48px;transition:border-color .16s var(--ease),background-color .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
+  .tab:hover{border-color:var(--fos)} .tab:active{transform:scale(.98)}
+  input.codein,.linkbox input,.sheet textarea,#composer textarea,.bloco textarea{font-size:16px}
+  input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+  .brand{min-height:44px}
+  @media (max-width:480px){.btn{padding-left:14px;padding-right:14px}.tabs{gap:6px}}
+
 </style>
 </head>
 <body>
@@ -354,7 +371,7 @@
       <h3>🔑 Já tenho uma caixa</h3>
       <p>Digite o código que você recebeu quando criou.</p>
       <div class="cardrow">
-        <input id="code-in" class="codein" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off">
+        <input id="code-in" class="codein" aria-label="Código da caixa" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off">
         <button id="btn-open" class="btn big">Abrir</button>
       </div>
     </div>
@@ -372,12 +389,12 @@
 <!-- ══════════ CAIXA (visual) ══════════ -->
 <main id="view-box" hidden>
   <div class="tabs">
-    <button id="tab-msg" class="tab on">📩 Mensagens</button>
-    <button id="tab-prog" class="tab">📈 Acompanhamento</button>
+    <button id="tab-msg" class="tab on" aria-pressed="true">📩 Mensagens</button>
+    <button id="tab-prog" class="tab" aria-pressed="false">📈 Acompanhamento</button>
   </div>
   <div id="tab-mensagens">
   <section id="composer">
-    <textarea id="new-text" placeholder="Escreva uma instrução para o agente… (ex.: troca o botão pra azul)"></textarea>
+    <textarea id="new-text" aria-label="Nova instrução para o agente" placeholder="Escreva uma instrução para o agente… (ex.: troca o botão pra azul)"></textarea>
     <div class="row">
       <span id="pending"></span>
       <span class="kbd">Ctrl + ⏎ envia</span>
@@ -450,7 +467,7 @@
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -815,8 +832,8 @@ function renderProg(){
 }
 function setTab(t){
   S.progTab=(t==='prog');
-  $('#tab-msg').classList.toggle('on',!S.progTab);
-  $('#tab-prog').classList.toggle('on',S.progTab);
+  $('#tab-msg').classList.toggle('on',!S.progTab);$('#tab-msg').setAttribute('aria-pressed',String(!S.progTab));
+  $('#tab-prog').classList.toggle('on',S.progTab);$('#tab-prog').setAttribute('aria-pressed',String(!!S.progTab));
   $('#tab-mensagens').hidden=S.progTab;
   $('#tab-acomp').hidden=!S.progTab;
 }
