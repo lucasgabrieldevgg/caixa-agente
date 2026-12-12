@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f6fb">
+<meta name="theme-color" content="#ece6d6">
 <title>Caixa de Entrada do Agente</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📬</text></svg>">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="description" content="Caixa de Entrada do Agente: mande mensagens e instruções para o seu agente de IA enquanto ele trabalha, sem interrompê-lo. Ele lê no próximo checkpoint e confirma como visto.">
+<meta property="og:title" content="Agent Inbox — Caixa de Entrada do Agente">
+<meta property="og:description" content="Message your AI agent while it runs the task — no interrupting. It reads at the next checkpoint and marks it seen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://caixa-agente.vercel.app">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
@@ -267,6 +272,9 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   @keyframes pop{from{opacity:0;transform:scale(.96) translateY(6px)}to{opacity:1;transform:none}}
+  .cards .card:nth-child(2){animation-delay:.07s}
+  .cards .card:nth-child(3){animation-delay:.14s}
+  .btn:active,.icon:active{transform:translate(1px,1px)}
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
   @media (max-width:560px){ main{padding:14px 12px 50px} }
 </style>

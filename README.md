@@ -1,6 +1,12 @@
 [🇧🇷 Português](README.pt-BR.md)
 
-# 📬 Agent Inbox
+<div align="center">
+
+<img src="logo.svg" width="84" alt="Agent Inbox logo" />
+
+# Agent Inbox
+
+</div>
 
 **https://caixa-agente.vercel.app**
 (Mirror: https://lucasgabrieldevgg.github.io/caixa-agente — same boxes, same codes.)

@@ -1,6 +1,12 @@
 [🇺🇸 English](README.md)
 
-# 📬 Caixa de Entrada do Agente
+<div align="center">
+
+<img src="logo.svg" width="84" alt="Logo da Caixa de Entrada do Agente" />
+
+# Caixa de Entrada do Agente
+
+</div>
 
 **https://caixa-agente.vercel.app**
 (Espelho: https://lucasgabrieldevgg.github.io/caixa-agente — mesmas caixas, mesmos códigos.)
