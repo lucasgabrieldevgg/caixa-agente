@@ -1,10 +1,17 @@
 #!/usr/bin/env node
 /* Limpeza de caixas expiradas do Firebase RTDB.
- * Roda via GitHub Action (cron diário). Precisa do secret FIREBASE_SERVICE_ACCOUNT.
+ * Roda via GitHub Action (cron diário). Precisa dos secrets FIREBASE_SERVICE_ACCOUNT
+ * e CAIXA_CODIGO (código da caixa permanente — nunca hardcoded neste repo público).
  * Regra: apaga boxes/{codigo} cuja última mensagem (`criado`) seja mais antiga que o
  * prazo da caixa (`ttlHoras`, 1–168h, escolhido na criação) — padrão: TTL_DIAS dias.
  */
 import { readFileSync } from 'node:fs';
+
+const CAIXA_PERMANENTE = (process.env.CAIXA_CODIGO || '').trim();
+if (!CAIXA_PERMANENTE) {
+  console.error('ERRO: variável de ambiente CAIXA_CODIGO não definida. Defina o secret CAIXA_CODIGO (código da caixa permanente) no repositório/ambiente antes de rodar a limpeza — sem ele a caixa permanente seria apagada.');
+  process.exit(1);
+}
 
 let raw = (process.env.FIREBASE_SERVICE_ACCOUNT || '').trim();
 if (!raw) {
@@ -32,8 +39,8 @@ const snap = await getDatabase().ref('boxes').once('value');
 const total = snap.numChildren();
 const vencidas = [];
 snap.forEach(ch => {
-  if (ch.key === '8MZP6JDW') return;  // caixa permanente da casa: nunca é varrida
   const v = ch.val() || {};
+  if (ch.key === CAIXA_PERMANENTE || v.permanente === true) return;  // caixa permanente: nunca é varrida
   const t = typeof v.criado === 'number' ? v.criado : 0;
   const ttlH = (typeof v.ttlHoras === 'number' && v.ttlHoras >= 1 && v.ttlHoras <= 168)
     ? Math.round(v.ttlHoras) : TTL_DIAS * 24;

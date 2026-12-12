@@ -115,6 +115,7 @@ The full protocol lives in the terminal (`#terminal`) — this is the summary:
 - **No secrets on the site** — protection comes from database rules, not tokens (nothing to leak);
 - **Whoever has the code, accesses the box** — codes are 8 characters with no ambiguous letters (practically impossible to guess); treat the link as your box's key;
 - **Boxes never mix** — each code is an isolated node; blocks, seen and memory never cross;
+- **⚠️ Action required (owner): the old permanent-box code was hardcoded in this public repo** (`scripts/limpeza.mjs` and `index.html`) and must be treated as compromised — anyone who saw it can read/write that box. Create a **new** box with a new code, move anything you still need, delete the old box, mark the new box node with `permanente: true` in the database, and store its code only in the `CAIXA_CODIGO` repository secret (used by the daily cleanup workflow; the script now fails loudly if it is missing). Never hardcode a box code again.
 - Don't write secrets (passwords, API keys) in blocks — use references ("use the key from my file X").
 
 ## 🎨 Identity — TELETYPE STATION

@@ -850,8 +850,8 @@ async function openBox(codeRaw,opts={}){
   const cri=(typeof val.criado==='number')?val.criado:0;
   const ttlH=ttlDe(val);
   if(cri&&Date.now()-cri>ttlH*3600000){
-    if(fcode==='8MZP6JDW'){
-      /* caixa permanente da casa: nunca se apaga — renovar e seguir */
+    if(val.permanente===true){
+      /* caixa permanente (nó marcado com permanente:true no banco): nunca se apaga — renovar e seguir. Nenhum código fica hardcoded neste arquivo público. */
       try{ await boxRef.child('criado').set(Date.now()); }catch(e){}
     }else{
       boxRef.off(); try{ await boxRef.remove(); }catch(e){}

@@ -119,6 +119,7 @@ O protocolo completo vive no terminal (`#terminal`) — este é o resumo:
 - **Nenhum segredo no site** — a proteção vem das regras do banco, não de tokens (nada pra vazar);
 - **Quem tem o código, acessa a caixa** — códigos são de 8 caracteres sem letras ambíguas (praticamente impossível adivinhar); trate o link como chave da sua caixa;
 - **Caixas não se misturam** — cada código é um nó isolado; blocos, visto e memória nunca cruzam;
+- **⚠️ Ação necessária (dono): o código antigo da caixa permanente estava hardcoded neste repo público** (`scripts/limpeza.mjs` e `index.html`) e deve ser tratado como comprometido — quem viu pode ler/escrever nessa caixa. Crie uma caixa **nova** com código novo, mova o que ainda precisar, apague a caixa antiga, marque o nó da nova com `permanente: true` no banco e guarde o código dela só no secret `CAIXA_CODIGO` do repositório (usado pela limpeza diária; o script agora falha com erro claro se ele faltar). Nunca hardcode um código de caixa de novo.
 - Não escreva segredos (senhas, chaves de API) nos blocos — use referências ("use a chave do meu arquivo X").
 
 ## 🎨 Identidade — ESTAÇÃO TELETYPE
