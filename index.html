@@ -377,6 +377,20 @@ if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimatio
 header .brand{flex:1 1 auto}.hbtns{flex:none}.icon,.logo{flex:none;aspect-ratio:1}
 @media (max-width:430px){header{padding:10px 10px;gap:6px}.brand h1{font-size:20px}.live{padding:3px 6px;letter-spacing:.02em}.hbtns{gap:5px}}
 .hero .logo{animation:cx-flutua 4.5s ease-in-out infinite}
+
+/* vida-visivel: the tray logo floats higher and sends out soft rings,
+   so the first screen is visibly alive without touching any box logic. */
+.hero .logo{position:relative;animation:cx-flutua-vivo 3.4s ease-in-out infinite}
+@keyframes cx-flutua-vivo{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-10px) rotate(2.5deg)}}
+.hero .logo::before,.hero .logo::after{content:"";position:absolute;inset:0;border-radius:15px;border:3px solid var(--fos);pointer-events:none;animation:cx-anel 2.8s cubic-bezier(.16,1,.3,1) infinite}
+.hero .logo::after{animation-delay:1.4s}
+@keyframes cx-anel{0%{transform:scale(1);opacity:.85}100%{transform:scale(2);opacity:0}}
+.live{animation:cx-vivo 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){
+  .hero .logo,.hero .logo::before,.hero .logo::after,.live{animation:none!important}
+  .hero .logo::before,.hero .logo::after{display:none}
+}
+
 </style>
 </head>
 <body>
