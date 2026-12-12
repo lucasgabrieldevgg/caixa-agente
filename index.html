@@ -294,6 +294,50 @@
   .brand{min-height:44px}
   @media (max-width:480px){.btn{padding-left:14px;padding-right:14px}.tabs{gap:6px}}
 
+  /* ===== animação contida de ferramenta: assinatura "bandeja" =====
+     Estados legíveis: toast com mola curta, aba com trilho, bloco novo
+     entra deslizando na bandeja, visto assenta. Nada decorativo solto. */
+  .hero .logo{animation:cx-flutua 4.5s ease-in-out infinite}
+  @keyframes cx-flutua{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+  .hero .big{animation:fadeUp .55s var(--ease) both}
+  .hero .lead{animation:fadeUp .55s var(--ease) .09s both}
+  .how>*{animation:fadeUp .5s var(--ease) both}
+  .how>*:nth-child(2){animation-delay:.08s}.how>*:nth-child(3){animation-delay:.16s}.how>*:nth-child(4){animation-delay:.24s}
+  .card,.minha{transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+  .card:hover,.minha:hover{transform:translate(-1px,-2px);box-shadow:5px 6px 0 rgba(0,0,0,.22)}
+  .btn.primary:hover{transform:translate(-1px,-1px)}
+  .icon{transition:transform .2s var(--ease),border-color .16s var(--ease),background-color .16s var(--ease)}
+  .icon:hover{transform:rotate(-5deg) translateY(-1px)}
+  .live{animation:cx-vivo 1.8s ease-in-out infinite}
+  @keyframes cx-vivo{0%,100%{opacity:1}50%{opacity:.55}}
+  .tab{position:relative;overflow:hidden}
+  .tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--fos-ink);opacity:.55;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+  .tab.on::after{transform:scaleX(1)}
+  .cx-panel-in{animation:cx-painel .34s var(--ease) both}
+  @keyframes cx-painel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  #blocks .bloco,#prog-lista .prog{animation:cx-bloco .42s var(--ease) both}
+  #blocks .bloco:nth-child(2),#prog-lista .prog:nth-child(2){animation-delay:.06s}
+  #blocks .bloco:nth-child(3),#prog-lista .prog:nth-child(3){animation-delay:.12s}
+  #blocks .bloco:nth-child(n+4),#prog-lista .prog:nth-child(n+4){animation-delay:.18s}
+  @keyframes cx-bloco{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+  .bloco{transition:border-color .2s var(--ease),opacity .25s var(--ease),transform .2s var(--ease)}
+  .bloco:hover{transform:translateX(2px)}
+  .badge{transition:background-color .25s var(--ease),color .25s var(--ease)}
+  .badge.novo{animation:cx-pop .4s var(--ease) both}
+  @keyframes cx-pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .bloco.visto .badge{animation:cx-assenta .35s var(--ease) both}
+  @keyframes cx-assenta{from{transform:translateY(-3px);opacity:.4}to{transform:none;opacity:1}}
+  .modal .sheet{animation:cx-sheet .3s cubic-bezier(.34,1.3,.64,1) both}
+  @keyframes cx-sheet{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  #toast{transform:translateX(-50%) translateY(14px) scale(.96);transition:opacity .22s var(--ease),transform .32s cubic-bezier(.34,1.4,.64,1)}
+  #toast.on{transform:translateX(-50%) translateY(0) scale(1)}
+  .codein,#composer textarea{transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+  .codein:focus,#composer textarea:focus{box-shadow:3px 3px 0 rgba(0,0,0,.18)}
+  .banner:not([hidden]){animation:cx-painel .35s var(--ease) both}
+  @media (prefers-reduced-motion:reduce){
+    .hero .logo,.live,.badge.novo,.bloco.visto .badge{animation:none!important}
+  }
+
 </style>
 </head>
 <body>
@@ -489,7 +533,8 @@ const TTL_DIAS=7;   /* prazo PADRÃO em dias (caixa sem ttlHoras próprio). O pr
 /* ============ util ============ */
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2400); }
+let toastTimer=null;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2400); }
 function fmt(d=new Date()){ const p=n=>String(n).padStart(2,'0');
   return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
 function banner(msg,cls){ const b=$('#banner'); if(!msg){b.hidden=true;return;} b.hidden=false; b.className='banner'+(cls?' '+cls:''); b.textContent=msg; }
@@ -836,6 +881,8 @@ function setTab(t){
   $('#tab-prog').classList.toggle('on',S.progTab);$('#tab-prog').setAttribute('aria-pressed',String(!!S.progTab));
   $('#tab-mensagens').hidden=S.progTab;
   $('#tab-acomp').hidden=!S.progTab;
+  const painel=S.progTab?$('#tab-acomp'):$('#tab-mensagens');
+  painel.classList.remove('cx-panel-in'); void painel.offsetWidth; painel.classList.add('cx-panel-in');
 }
 function renderAll(){ renderBlocks(); renderTerminal(); renderProg(); }
 
