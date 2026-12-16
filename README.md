@@ -9,12 +9,12 @@
 </div>
 
 **https://caixa-agente.vercel.app**
-(Mirror: https://lucasgabrieldevgg.github.io/caixa-agente — same boxes, same codes.)
+(Mirror: https://lucsdevgg.github.io/caixa-agente — same boxes, same codes.)
 
 
 > Send messages and instructions to your AI agent **while it runs the task** — no interrupting, no pausing, no re-prompting. It reads at the next checkpoint, incorporates it and confirms back by marking it as **seen**.
 
-[![ci](https://github.com/lucasgabrieldevgg/caixa-agente/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/caixa-agente/actions/workflows/ci.yml) [![site](https://img.shields.io/badge/site-caixa--agente.vercel.app-000000)](https://caixa-agente.vercel.app) [![database](https://img.shields.io/badge/database-free%20firebase-ffca28)](https://firebase.google.com) [![secrets](https://img.shields.io/badge/secrets-zero-16a34a)](#-architecture) [![cost](https://img.shields.io/badge/cost-%240-success)](#)
+[![ci](https://github.com/lucsdevgg/caixa-agente/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/caixa-agente/actions/workflows/ci.yml) [![site](https://img.shields.io/badge/site-caixa--agente.vercel.app-000000)](https://caixa-agente.vercel.app) [![database](https://img.shields.io/badge/database-free%20firebase-ffca28)](https://firebase.google.com) [![secrets](https://img.shields.io/badge/secrets-zero-16a34a)](#-architecture) [![cost](https://img.shields.io/badge/cost-%240-success)](#)
 
 ---
 

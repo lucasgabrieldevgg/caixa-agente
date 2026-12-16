@@ -9,12 +9,12 @@
 </div>
 
 **https://caixa-agente.vercel.app**
-(Espelho: https://lucasgabrieldevgg.github.io/caixa-agente — mesmas caixas, mesmos códigos.)
+(Espelho: https://lucsdevgg.github.io/caixa-agente — mesmas caixas, mesmos códigos.)
 
 
 > Envie mensagens e instruções para o seu agente de IA **enquanto ele executa a tarefa** — sem interromper, sem pausar, sem refazer prompt. Ele lê no próximo checkpoint, incorpora e te confirma marcando como **visto**.
 
-[![ci](https://github.com/lucasgabrieldevgg/caixa-agente/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/caixa-agente/actions/workflows/ci.yml) [![site](https://img.shields.io/badge/site-caixa--agente.vercel.app-000000)](https://caixa-agente.vercel.app) [![banco](https://img.shields.io/badge/banco-firebase%20gr%C3%A1tis-ffca28)](https://firebase.google.com) [![segredo](https://img.shields.io/badge/segredos-zero-16a34a)](#-arquitetura) [![custo](https://img.shields.io/badge/custo-R%24%200-success)](#)
+[![ci](https://github.com/lucsdevgg/caixa-agente/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/caixa-agente/actions/workflows/ci.yml) [![site](https://img.shields.io/badge/site-caixa--agente.vercel.app-000000)](https://caixa-agente.vercel.app) [![banco](https://img.shields.io/badge/banco-firebase%20gr%C3%A1tis-ffca28)](https://firebase.google.com) [![segredo](https://img.shields.io/badge/segredos-zero-16a34a)](#-arquitetura) [![custo](https://img.shields.io/badge/custo-R%24%200-success)](#)
 
 ---
 
