@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ece6d6">
-<title>Caixa de Entrada do Agente</title>
+<title>Agent Inbox</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg?v=20261212b">
-<meta name="description" content="Caixa de Entrada do Agente: mande mensagens e instruções para o seu agente de IA enquanto ele trabalha, sem interrompê-lo. Ele lê no próximo checkpoint e confirma como visto.">
-<meta property="og:title" content="Agent Inbox — Caixa de Entrada do Agente">
+<meta name="description" content="Agent Inbox: send messages and instructions to your AI agent while it works, without interrupting it. It reads at the next checkpoint and confirms as seen.">
+<meta property="og:title" content="Agent Inbox">
 <meta property="og:description" content="Message your AI agent while it runs the task — no interrupting. It reads at the next checkpoint and marks it seen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://caixa-agente.vercel.app">
@@ -17,13 +17,13 @@
 <!-- modal: renomear caixa -->
 <div id="m-ren" class="modal" hidden>
   <div class="sheet">
-    <h2>✏️ Renomear caixa</h2>
-    <p class="hint">O nome aparece no painel, no terminal e na lista "Suas caixas" — o código e o link continuam os mesmos.</p>
-    <label for="ren-in">nome (opcional, máx. 40)</label>
-    <input id="ren-in" class="codein full" style="text-transform:none;letter-spacing:normal;font-size:14px" maxlength="40" placeholder="ex.: projeto site" autocomplete="off">
+    <h2 data-i18n="renTitle">✏️ Rename box</h2>
+    <p class="hint" data-i18n="renHint">The name shows on the panel, in the terminal and in your "Your boxes" list — the code and link stay the same.</p>
+    <label for="ren-in" data-i18n="renLabel">name (optional, max 40)</label>
+    <input id="ren-in" class="codein full" style="text-transform:none;letter-spacing:normal;font-size:14px" maxlength="40" placeholder="e.g. website project" data-i18n-placeholder="namePlaceholder" autocomplete="off">
     <div class="row">
-      <button id="ren-save" class="btn primary">Salvar</button>
-      <button id="ren-close" class="btn">Cancelar</button>
+      <button id="ren-save" class="btn primary" data-i18n="save">Save</button>
+      <button id="ren-close" class="btn" data-i18n="cancel">Cancel</button>
     </div>
   </div>
 </div>
@@ -31,26 +31,26 @@
 <!-- modal: configurações dos extras -->
 <div id="m-cfg" class="modal" hidden>
   <div class="sheet">
-    <h2>⚙️ Configurações do agente</h2>
-    <p class="hint">Extras em que o agente escreve de volta. Ele relê a configuração a cada checkpoint — mudou aqui, ele obedece no próximo. Se o seu agente já comenta/reporta por conta própria no ambiente dele, deixe em <b>desativado</b> — os extras existem pra quem não tem esse retorno.</p>
-    <label class="flabel" for="cfg-coment-nivel" style="margin-top:14px">💬 comentário nos blocos — nível de detalhe</label>
+    <h2 data-i18n="cfgTitle">⚙️ Agent settings</h2>
+    <p class="hint" data-i18n-html="cfgHint">Extras where the agent writes back. It re-reads the settings at every checkpoint — change it here, it obeys on the next one. If your agent already comments/reports on its own in its environment, leave it <b>off</b> — the extras exist for those without that feedback.</p>
+    <label class="flabel" for="cfg-coment-nivel" style="margin-top:14px" data-i18n="cfgComentLabel">💬 comment on blocks — level of detail</label>
     <select id="cfg-coment-nivel" class="codein full">
-      <option value="desativado">desativado</option>
-      <option value="simples">simples — 1 frase</option>
-      <option value="medio">médio — equilibrado</option>
-      <option value="completo">completo — detalhado</option>
+      <option value="desativado" data-i18n="lvlOff">off</option>
+      <option value="simples" data-i18n="lvlSimpleHint">simple — 1 sentence</option>
+      <option value="medio" data-i18n="lvlMediumHint">medium — balanced</option>
+      <option value="completo" data-i18n="lvlFullHint">full — detailed</option>
     </select>
-    <label class="flabel" for="cfg-prog-nivel">📈 acompanhamento — nível de detalhe</label>
+    <label class="flabel" for="cfg-prog-nivel" data-i18n="cfgProgLabel">📈 progress feed — level of detail</label>
     <select id="cfg-prog-nivel" class="codein full">
-      <option value="desativado">desativado</option>
-      <option value="simples">simples — 1 frase</option>
-      <option value="medio">médio — equilibrado</option>
-      <option value="completo">completo — detalhado</option>
+      <option value="desativado" data-i18n="lvlOff">off</option>
+      <option value="simples" data-i18n="lvlSimpleHint">simple — 1 sentence</option>
+      <option value="medio" data-i18n="lvlMediumHint">medium — balanced</option>
+      <option value="completo" data-i18n="lvlFullHint">full — detailed</option>
     </select>
-    <div class="note" style="border-color:var(--ambar)">⚠️ Com os extras ligados o agente <b>escreve mais</b> — pode gastar <b>tokens adicionais da sua IA</b>. Desligue quando quiser.</div>
+    <div class="note" style="border-color:var(--ambar)" data-i18n-html="cfgWarn">⚠️ With the extras on, the agent <b>writes more</b> — it may spend <b>extra tokens from your AI</b>. Turn them off anytime.</div>
     <div class="row">
-      <button id="cfg-save" class="btn primary">Salvar</button>
-      <button id="cfg-close" class="btn">Cancelar</button>
+      <button id="cfg-save" class="btn primary" data-i18n="save">Save</button>
+      <button id="cfg-close" class="btn" data-i18n="cancel">Cancel</button>
     </div>
   </div>
 </div>
@@ -88,6 +88,7 @@
     --glass:rgba(25,28,21,.94);
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh;
     font:15px/1.6 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -113,6 +114,15 @@
     overflow:hidden;text-overflow:ellipsis;line-height:1}
   .brand .sub{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hbtns{display:flex;gap:7px;align-items:center;flex-shrink:0}
+  #btn-lang{width:auto;min-width:44px;padding:0 11px;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+  .lang-sheet{max-width:420px}
+  .lang-opts{display:grid;gap:8px;margin-top:6px}
+  .lang-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line2);
+    background:var(--bg);color:var(--ink);border-radius:8px;padding:13px 15px;font:inherit;font-weight:600;text-align:left;min-height:48px;transition:.15s}
+  .lang-opt:hover{border-color:var(--fos)}
+  .lang-opt .lang-check{color:var(--fos);font-weight:700;opacity:0}
+  .lang-opt[aria-checked="true"]{background:var(--visto-bg);border-color:var(--fos)}
+  .lang-opt[aria-checked="true"] .lang-check{opacity:1}
   .icon{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--line2);background:var(--card);
     display:inline-flex;align-items:center;justify-content:center;transition:.15s;box-shadow:2px 2px 0 rgba(0,0,0,.18)}
   .icon:hover{border-color:var(--fos);transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(0,0,0,.22)}
@@ -382,23 +392,24 @@ header .brand{flex:1 1 auto}.hbtns{flex:none}.icon,.logo{flex:none;aspect-ratio:
 <body>
 
 <header>
-  <button class="brand" id="btn-home" title="Início">
+  <button class="brand" id="btn-home" title="Home" data-i18n-title="homeTitle">
     <div class="logo">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
     </div>
     <div>
-      <h1>Caixa de Entrada</h1>
-      <div class="sub">mensagens para o seu agente, sem interrompê-lo</div>
+      <h1 data-i18n="brandTitle">Agent Inbox</h1>
+      <div class="sub" data-i18n="brandSub">messages for your agent, without interrupting it</div>
     </div>
   </button>
   <div class="hbtns">
     <span id="codechip" class="codechip" hidden></span>
-    <span id="livechip" class="live" hidden>AO VIVO</span>
-    <button id="btn-refresh" class="icon" title="Recarregar" aria-label="Recarregar" hidden>
+    <span id="livechip" class="live" hidden data-i18n="live">LIVE</span>
+    <button id="btn-refresh" class="icon" title="Refresh" aria-label="Refresh" data-i18n-title="refresh" data-i18n-aria="refresh" hidden>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
     </button>
-    <button id="btn-theme" class="icon" title="Alternar tema" aria-label="Alternar tema">🌙</button>
-    <button id="btn-agent" class="icon" title="Mensagem para o agente" aria-label="Mensagem para o agente" hidden>
+    <button id="btn-lang" class="icon" title="Change language" aria-label="Change language" aria-haspopup="dialog"><span aria-hidden="true">🌐</span><span id="lang-cur">EN</span></button>
+    <button id="btn-theme" class="icon" title="Toggle theme" aria-label="Toggle theme" data-i18n-title="themeTitle" data-i18n-aria="themeTitle">🌙</button>
+    <button id="btn-agent" class="icon" title="Message for the agent" aria-label="Message for the agent" data-i18n-title="agentMsgTitle" data-i18n-aria="agentMsgTitle" hidden>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
     </button>
   </div>
@@ -412,76 +423,76 @@ header .brand{flex:1 1 auto}.hbtns{flex:none}.icon,.logo{flex:none;aspect-ratio:
     <div class="logo" style="margin:0 auto;width:52px;height:52px;border-radius:15px">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
     </div>
-    <div class="big">Sua caixa de entrada para o agente</div>
-    <p class="lead">Crie uma caixa, mande o link pro seu agente uma única vez e escreva instruções quando quiser — ele lê no próximo checkpoint, sem interromper a execução.</p>
+    <div class="big" data-i18n="heroTitle">Your inbox for your agent</div>
+    <p class="lead" data-i18n="heroLead">Create a box, send the link to your agent just once and write instructions whenever you want — it reads at the next checkpoint, without interrupting the run.</p>
   </div>
   <div class="cards">
     <div class="card">
-      <h3>✨ Criar minha caixa</h3>
-      <p>Grátis, sem cadastro. Você recebe um link exclusivo da sua caixa.</p>
-      <label class="flabel" for="new-nome">nome da caixa (opcional)</label>
-      <input id="new-nome" class="codein full" style="text-transform:none;letter-spacing:normal;font-size:14px" placeholder="ex.: projeto site" maxlength="40" autocomplete="off">
-      <label class="flabel" for="new-ttl">apagar automaticamente após</label>
+      <h3 data-i18n="createTitle">✨ Create my box</h3>
+      <p data-i18n="createHint">Free, no sign-up. You get an exclusive link to your box.</p>
+      <label class="flabel" for="new-nome" data-i18n="boxNameLabel">box name (optional)</label>
+      <input id="new-nome" class="codein full" style="text-transform:none;letter-spacing:normal;font-size:14px" placeholder="e.g. website project" data-i18n-placeholder="namePlaceholder" maxlength="40" autocomplete="off">
+      <label class="flabel" for="new-ttl" data-i18n="ttlLabel">auto-delete after</label>
       <select id="new-ttl" class="codein full">
-        <option value="24">24 horas</option>
-        <option value="48">48 horas</option>
-        <option value="72">3 dias</option>
-        <option value="168" selected>7 dias (máximo)</option>
+        <option value="24" data-i18n="ttl24">24 hours</option>
+        <option value="48" data-i18n="ttl48">48 hours</option>
+        <option value="72" data-i18n="ttl72">3 days</option>
+        <option value="168" selected data-i18n="ttl168">7 days (maximum)</option>
       </select>
-      <label class="flabel" style="margin-top:14px">🤖 extras do agente — nível de cada um (muda quando quiser em ⚙️)</label>
+      <label class="flabel" style="margin-top:14px" data-i18n="extrasLabel">🤖 agent extras — level of each (change anytime in ⚙️)</label>
       <div class="cardrow" style="gap:10px">
-        <span style="font-size:13.5px;white-space:nowrap">💬 comentário</span>
+        <span style="font-size:13.5px;white-space:nowrap" data-i18n="comentShort">💬 comment</span>
         <select id="new-coment-nivel" class="codein" style="padding:7px 10px;font-size:13px;flex:1;min-width:0">
-          <option value="desativado">desativado</option>
-          <option value="simples">simples</option>
-          <option value="medio" selected>médio</option>
-          <option value="completo">completo</option>
+          <option value="desativado" data-i18n="lvlOff">off</option>
+          <option value="simples" data-i18n="lvlSimple">simple</option>
+          <option value="medio" selected data-i18n="lvlMedium">medium</option>
+          <option value="completo" data-i18n="lvlFull">full</option>
         </select>
       </div>
       <div class="cardrow" style="gap:10px;margin-top:8px">
-        <span style="font-size:13.5px;white-space:nowrap">📈 acompanhamento</span>
+        <span style="font-size:13.5px;white-space:nowrap" data-i18n="progShort">📈 progress</span>
         <select id="new-prog-nivel" class="codein" style="padding:7px 10px;font-size:13px;flex:1;min-width:0">
-          <option value="desativado">desativado</option>
-          <option value="simples">simples</option>
-          <option value="medio" selected>médio</option>
-          <option value="completo">completo</option>
+          <option value="desativado" data-i18n="lvlOff">off</option>
+          <option value="simples" data-i18n="lvlSimple">simple</option>
+          <option value="medio" selected data-i18n="lvlMedium">medium</option>
+          <option value="completo" data-i18n="lvlFull">full</option>
         </select>
       </div>
-      <div class="note" style="margin-top:10px;font-size:12px">⚠️ Com os extras ligados o agente escreve mais — <b>pode gastar tokens adicionais da sua IA</b>. Se o seu agente já comenta/reporta por conta própria no ambiente dele, deixe em <b>desativado</b>.</div>
-      <button id="btn-create" class="btn primary big" style="margin-top:14px">Criar minha caixa agora</button>
+      <div class="note" style="margin-top:10px;font-size:12px" data-i18n-html="extrasWarn">⚠️ With the extras on, the agent writes more — <b>it may spend extra tokens from your AI</b>. If your agent already comments/reports on its own in its environment, leave them <b>off</b>.</div>
+      <button id="btn-create" class="btn primary big" style="margin-top:14px" data-i18n="createBtn">Create my box now</button>
     </div>
     <div class="card">
-      <h3>🔑 Já tenho uma caixa</h3>
-      <p>Digite o código que você recebeu quando criou.</p>
+      <h3 data-i18n="haveTitle">🔑 I already have a box</h3>
+      <p data-i18n="haveHint">Type the code you got when you created it.</p>
       <div class="cardrow">
-        <input id="code-in" class="codein" aria-label="Código da caixa" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off">
-        <button id="btn-open" class="btn big">Abrir</button>
+        <input id="code-in" class="codein" aria-label="Box code" data-i18n-aria="codeAria" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off">
+        <button id="btn-open" class="btn big" data-i18n="open">Open</button>
       </div>
     </div>
   </div>
   <div id="minhas-wrap" hidden>
-    <h3 class="mh">📬 Suas caixas</h3>
+    <h3 class="mh" data-i18n="yourBoxes">📬 Your boxes</h3>
     <div id="minhas" class="cards"></div>
   </div>
-  <div class="how">
-    <b>Como funciona:</b> 1️⃣ crie a caixa e guarde seu link · 2️⃣ mande a mensagem pronta pro seu agente (uma vez só) ·
-    3️⃣ escreva blocos quando quiser — o agente lê no próximo checkpoint, executa e marca como visto. ✅
+  <div class="how" data-i18n-html="how">
+    <b>How it works:</b> 1️⃣ create the box and keep your link · 2️⃣ send the ready-made message to your agent (just once) ·
+    3️⃣ write blocks whenever you want — the agent reads at the next checkpoint, runs them and marks them seen. ✅
   </div>
 </main>
 
 <!-- ══════════ CAIXA (visual) ══════════ -->
 <main id="view-box" hidden>
   <div class="tabs">
-    <button id="tab-msg" class="tab on" aria-pressed="true">📩 Mensagens</button>
-    <button id="tab-prog" class="tab" aria-pressed="false">📈 Acompanhamento</button>
+    <button id="tab-msg" class="tab on" aria-pressed="true" data-i18n="tabMsg">📩 Messages</button>
+    <button id="tab-prog" class="tab" aria-pressed="false" data-i18n="tabProg">📈 Progress</button>
   </div>
   <div id="tab-mensagens">
   <section id="composer">
-    <textarea id="new-text" aria-label="Nova instrução para o agente" placeholder="Escreva uma instrução para o agente… (ex.: troca o botão pra azul)"></textarea>
+    <textarea id="new-text" aria-label="New instruction for the agent" data-i18n-aria="newTextAria" placeholder="Write an instruction for the agent… (e.g. make the button blue)" data-i18n-placeholder="newTextPh"></textarea>
     <div class="row">
       <span id="pending"></span>
-      <span class="kbd">Ctrl + ⏎ envia</span>
-      <button id="btn-send" class="btn primary">Enviar
+      <span class="kbd" data-i18n="kbdSend">Ctrl + ⏎ sends</span>
+      <button id="btn-send" class="btn primary"><span data-i18n="send">Send</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>
     </div>
@@ -491,23 +502,23 @@ header .brand{flex:1 1 auto}.hbtns{flex:none}.icon,.logo{flex:none;aspect-ratio:
   <div id="tab-acomp" hidden>
     <div class="proghead">
       <span id="prog-estado"></span>
-      <span class="pb" id="prog-badge">nível: <b id="prog-nivel">médio</b></span>
+      <span class="pb" id="prog-badge"><span data-i18n="levelLabel">level:</span> <b id="prog-nivel">medium</b></span>
     </div>
     <section id="prog-lista"></section>
   </div>
   <div style="text-align:center;margin-top:16px">
-    <button id="btn-cfg" class="btn" style="font-size:12.5px;padding:7px 14px" title="Extras do agente: comentário, acompanhamento e nível de detalhe">⚙️ configurações</button>
-    <button id="btn-rename" class="btn" style="font-size:12.5px;padding:7px 14px" title="Dá um nome à caixa — o código e o link não mudam">✏️ renomear</button>
-    <button id="btn-resetbox" class="btn" style="color:var(--danger);font-size:12.5px;padding:7px 14px" title="Zera as mensagens e a memória do agente mantendo o MESMO código e link — a caixa volta a nascer">♻️ resetar caixa</button>
-    <button id="btn-delbox" class="btn" style="color:var(--danger);font-size:12.5px;padding:7px 14px" title="Apaga a caixa e TODAS as mensagens — só é possível enquanto o agente não viu nada (visto = 0)">🗑 excluir esta caixa</button>
+    <button id="btn-cfg" class="btn" style="font-size:12.5px;padding:7px 14px" title="Agent extras: comment, progress feed and level of detail" data-i18n-title="cfgBtnTitle" data-i18n="cfgBtn">⚙️ settings</button>
+    <button id="btn-rename" class="btn" style="font-size:12.5px;padding:7px 14px" title="Name the box — the code and link do not change" data-i18n-title="renameBtnTitle" data-i18n="renameBtn">✏️ rename</button>
+    <button id="btn-resetbox" class="btn" style="color:var(--danger);font-size:12.5px;padding:7px 14px" title="Clears the messages and the agent memory keeping the SAME code and link — the box is born again" data-i18n-title="resetBtnTitle" data-i18n="resetBtn">♻️ reset box</button>
+    <button id="btn-delbox" class="btn" style="color:var(--danger);font-size:12.5px;padding:7px 14px" title="Deletes the box and ALL messages — only possible while the agent has seen nothing (seen = 0)" data-i18n-title="delBtnTitle" data-i18n="delBtn">🗑 delete this box</button>
   </div>
-  <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--muted)">🕒 A caixa é apagada automaticamente no prazo que você escolheu (24h a 7 dias), contado da última mensagem.</div>
+  <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--muted)" data-i18n="ttlNote">🕒 The box auto-deletes after the window you chose (24h to 7 days), counted from the last message.</div>
 </main>
 
 <!-- ══════════ TERMINAL (IA) ══════════ -->
 <div id="view-terminal" hidden>
   <main>
-    <button id="btn-back" class="btn">← voltar para o painel</button>
+    <button id="btn-back" class="btn" data-i18n="backPanel">← back to the panel</button>
     <div class="termbox"><div id="term-out"></div></div>
   </main>
 </div>
@@ -515,17 +526,17 @@ header .brand{flex:1 1 auto}.hbtns{flex:none}.icon,.logo{flex:none;aspect-ratio:
 <!-- modal: mensagem para o agente -->
 <div id="m-agent" class="modal" hidden>
   <div class="sheet">
-    <h2>🤖 Mensagem para o agente</h2>
-    <p class="hint">Envie <b>só isso</b> ao agente (uma única vez). As instruções completas moram no link.</p>
+    <h2 data-i18n="agentModalTitle">🤖 Message for the agent</h2>
+    <p class="hint" data-i18n-html="agentModalHint">Send <b>only this</b> to the agent (just once). The full instructions live at the link.</p>
     <textarea id="msg-out" readonly></textarea>
     <div class="row left">
-      <button id="msg-copy" class="btn primary">Copiar mensagem</button>
-      <button id="msg-copy-url" class="btn">Copiar só a URL</button>
+      <button id="msg-copy" class="btn primary" data-i18n="copyMsg">Copy message</button>
+      <button id="msg-copy-url" class="btn" data-i18n="copyUrl">Copy URL only</button>
     </div>
     <div class="note" id="box-note"></div>
     <div class="row">
-      <button id="msg-preview" class="btn">👁 Pré-visualizar terminal</button>
-      <button id="msg-close" class="btn">Fechar</button>
+      <button id="msg-preview" class="btn" data-i18n="previewTerm">👁 Preview terminal</button>
+      <button id="msg-close" class="btn" data-i18n="close">Close</button>
     </div>
   </div>
 </div>
@@ -533,20 +544,33 @@ header .brand{flex:1 1 auto}.hbtns{flex:none}.icon,.logo{flex:none;aspect-ratio:
 <!-- modal: caixa criada -->
 <div id="m-created" class="modal" hidden>
   <div class="sheet">
-    <h2>🎉 Sua caixa está pronta!</h2>
-    <p class="hint">Guarde o <b>código</b> e o <b>link</b> abaixo — eles são o acesso à sua caixa (quem tem o link, usa a caixa). Sua caixa será apagada automaticamente no prazo escolhido, contado da última mensagem.</p>
+    <h2 data-i18n="createdTitle">🎉 Your box is ready!</h2>
+    <p class="hint" data-i18n-html="createdHint">Keep the <b>code</b> and the <b>link</b> below — they are the access to your box (whoever has the link can use the box). Your box auto-deletes after the chosen window, counted from the last message.</p>
     <div class="newcode" id="new-code"></div>
-    <label>Seu link exclusivo</label>
+    <label data-i18n="yourLink">Your exclusive link</label>
     <div class="linkbox">
       <input id="new-link" readonly>
-      <button id="new-copy-link" class="btn">Copiar</button>
+      <button id="new-copy-link" class="btn" data-i18n="copy">Copy</button>
     </div>
-    <label>Mensagem para o seu agente (uma única vez)</label>
+    <label data-i18n="agentMsgLabel">Message for your agent (just once)</label>
     <textarea id="new-msg" readonly style="min-height:120px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre"></textarea>
     <div class="row left">
-      <button id="new-copy-msg" class="btn primary">Copiar mensagem</button>
-      <button id="new-open" class="btn">Abrir minha caixa →</button>
+      <button id="new-copy-msg" class="btn primary" data-i18n="copyMsg">Copy message</button>
+      <button id="new-open" class="btn" data-i18n="openMyBox">Open my box →</button>
     </div>
+  </div>
+</div>
+
+<!-- language picker: first open (English pre-selected) + header button -->
+<div id="m-lang" class="modal" role="dialog" aria-modal="true" aria-labelledby="lang-t" hidden>
+  <div class="sheet lang-sheet">
+    <h2 id="lang-t" data-i18n="langTitle">Language</h2>
+    <p class="hint" data-i18n="langHint">Choose your language. You can change it anytime with the button in the header.</p>
+    <div class="lang-opts" role="radiogroup" aria-labelledby="lang-t">
+      <button class="lang-opt" data-lang="en" role="radio" aria-checked="true"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button>
+      <button class="lang-opt" data-lang="pt-BR" role="radio" aria-checked="false"><span>Português (BR)</span><span class="lang-check" aria-hidden="true">✓</span></button>
+    </div>
+    <div class="row"><button id="lang-close" class="btn" data-i18n="close">Close</button></div>
   </div>
 </div>
 
@@ -576,13 +600,252 @@ let toastTimer=null;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('on'),2400); }
 function fmt(d=new Date()){ const p=n=>String(n).padStart(2,'0');
   return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
-function banner(msg,cls){ const b=$('#banner'); if(!msg){b.hidden=true;return;} b.hidden=false; b.className='banner'+(cls?' '+cls:''); b.textContent=msg; }
+function banner(msg,cls,key){ const b=$('#banner'); if(!msg){b.hidden=true;delete b.dataset.i18nKey;return;} b.hidden=false; b.className='banner'+(cls?' '+cls:''); if(key) b.dataset.i18nKey=key; else delete b.dataset.i18nKey; b.textContent=msg; }
 const mem={};
 const store={
   get(k){ try{return localStorage.getItem(k);}catch(e){return k in mem?mem[k]:null;} },
   set(k,v){ try{localStorage.setItem(k,v);}catch(e){mem[k]=v;} },
   del(k){ try{localStorage.removeItem(k);}catch(e){delete mem[k];} }
 };
+
+/* ============ i18n: English is the original/default; pt-BR dictionary.
+   Choice persists in 'caixa-agente-lang'. Saved-data keys are NEVER renamed:
+   caixa_minhas, caixa_tema and the Firebase fields (blocos, visto, criado,
+   ttlHoras, cfg, coment, progresso, nome, permanente) plus the stored level
+   values (simples/medio/completo/desativado) stay exactly as they were. ============ */
+const I18N={
+en:{
+  docTitle:'Agent Inbox', metaDesc:'Agent Inbox: send messages and instructions to your AI agent while it works, without interrupting it. It reads at the next checkpoint and confirms as seen.',
+  homeTitle:'Home', brandTitle:'Agent Inbox', brandSub:'messages for your agent, without interrupting it', live:'LIVE',
+  refresh:'Refresh', themeTitle:'Toggle theme', agentMsgTitle:'Message for the agent',
+  langBtnTitle:'Change language', langCur:'EN', langTitle:'Language',
+  langHint:'Choose your language. You can change it anytime with the button in the header.',
+  close:'Close', save:'Save', cancel:'Cancel', copy:'Copy', copyMsg:'Copy message', copyUrl:'Copy URL only',
+  renTitle:'✏️ Rename box', renHint:'The name shows on the panel, in the terminal and in your "Your boxes" list — the code and link stay the same.',
+  renLabel:'name (optional, max 40)', namePlaceholder:'e.g. website project',
+  cfgTitle:'⚙️ Agent settings',
+  cfgHint:'Extras where the agent writes back. It re-reads the settings at every checkpoint — change it here, it obeys on the next one. If your agent already comments/reports on its own in its environment, leave it <b>off</b> — the extras exist for those without that feedback.',
+  cfgComentLabel:'💬 comment on blocks — level of detail', cfgProgLabel:'📈 progress feed — level of detail',
+  cfgWarn:'⚠️ With the extras on, the agent <b>writes more</b> — it may spend <b>extra tokens from your AI</b>. Turn them off anytime.',
+  lvlOff:'off', lvlSimple:'simple', lvlMedium:'medium', lvlFull:'full',
+  lvlSimpleHint:'simple — 1 sentence', lvlMediumHint:'medium — balanced', lvlFullHint:'full — detailed',
+  heroTitle:'Your inbox for your agent',
+  heroLead:'Create a box, send the link to your agent just once and write instructions whenever you want — it reads at the next checkpoint, without interrupting the run.',
+  createTitle:'✨ Create my box', createHint:'Free, no sign-up. You get an exclusive link to your box.',
+  boxNameLabel:'box name (optional)', ttlLabel:'auto-delete after',
+  ttl24:'24 hours', ttl48:'48 hours', ttl72:'3 days', ttl168:'7 days (maximum)',
+  extrasLabel:'🤖 agent extras — level of each (change anytime in ⚙️)',
+  comentShort:'💬 comment', progShort:'📈 progress',
+  extrasWarn:'⚠️ With the extras on, the agent writes more — <b>it may spend extra tokens from your AI</b>. If your agent already comments/reports on its own in its environment, leave them <b>off</b>.',
+  createBtn:'Create my box now', creating:'Creating…',
+  haveTitle:'🔑 I already have a box', haveHint:'Type the code you got when you created it.',
+  codeAria:'Box code', open:'Open', yourBoxes:'📬 Your boxes',
+  how:'<b>How it works:</b> 1️⃣ create the box and keep your link · 2️⃣ send the ready-made message to your agent (just once) · 3️⃣ write blocks whenever you want — the agent reads at the next checkpoint, runs them and marks them seen. ✅',
+  tabMsg:'📩 Messages', tabProg:'📈 Progress',
+  newTextAria:'New instruction for the agent', newTextPh:'Write an instruction for the agent… (e.g. make the button blue)',
+  kbdSend:'Ctrl + ⏎ sends', send:'Send', levelLabel:'level:',
+  cfgBtn:'⚙️ settings', cfgBtnTitle:'Agent extras: comment, progress feed and level of detail',
+  renameBtn:'✏️ rename', renameBtnTitle:'Name the box — the code and link do not change',
+  resetBtn:'♻️ reset box', resetBtnTitle:'Clears the messages and the agent memory keeping the SAME code and link — the box is born again',
+  delBtn:'🗑 delete this box', delBtnTitle:'Deletes the box and ALL messages — only possible while the agent has seen nothing (seen = 0)',
+  ttlNote:'🕒 The box auto-deletes after the window you chose (24h to 7 days), counted from the last message.',
+  backPanel:'← back to the panel',
+  agentModalTitle:'🤖 Message for the agent',
+  agentModalHint:'Send <b>only this</b> to the agent (just once). The full instructions live at the link.',
+  previewTerm:'👁 Preview terminal',
+  createdTitle:'🎉 Your box is ready!',
+  createdHint:'Keep the <b>code</b> and the <b>link</b> below — they are the access to your box (whoever has the link can use the box). Your box auto-deletes after the chosen window, counted from the last message.',
+  yourLink:'Your exclusive link', agentMsgLabel:'Message for your agent (just once)', openMyBox:'Open my box →',
+  boxWord:'box', expired:'expired', lessThanMin:'less than 1min',
+  minhasCheckFail:"couldn't check right now (offline?)", minhasGone:'this box has already been deleted',
+  minhasPending:'{n} pending', minhasUpToDate:'up to date ✓', expiresIn:'expires in {t}',
+  expiredCleanup:' (the daily cleanup removes it)', forgetTitle:'Only forgets this box in the list — deletes nothing from the database',
+  emptyTitle:'Empty box', emptyHint:'Write the first instruction for your agent above ☝️',
+  edit:'✏️ Edit', seenBtn:'✓ Seen', markSeenTitle:'Marks this block and the previous ones as seen',
+  delBlockTitle:'Delete this block (only before the agent sees it)', immutable:'immutable 🔒',
+  seenBadge:'✓ SEEN', newBadge:'NEW', agentLabel:'agent:',
+  blocksCount:'{n} block(s)', waitingAgent:'{n} waiting for the agent 👀', allSeen:'all seen ✓',
+  termLive:'== LIVE STATUS ==============================',
+  termBox:'box:', termSeenUpTo:'seen up to:', termPending:'pending:', termBlocks:'blocks:',
+  termExpires:'expires:', termWindow:'window', termExtras:'extras:', termComment:'comment', termProgress:'progress',
+  termEmpty:'(empty box — no messages yet)', termSeen:'seen  ✓', termNew:'NEW', termNextPending:'  ◀── pending',
+  progUpdates:'{n} updates', progUpdate:'{n} update', progLatestFirst:' · latest first',
+  progOnEmpty:'on — the agent posts at the first checkpoint',
+  progOff:'off — turn it on in ⚙️ settings (the agent starts posting at the next checkpoint)',
+  progEmptyTitle:'Nothing here yet',
+  progEmptyOn:'The agent posts what it is doing and what it achieved at every checkpoint.',
+  progEmptyOff:'Turn on the progress feed in ⚙️ settings so the agent reports back here.',
+  errDbUnavailable:'database unavailable (offline?)', errNoFreeCode:"couldn't find a free code, try again",
+  errCodeLen:'code must have 8 characters', errCodeNotFound:'code not found — check it and try again',
+  errExpiredBox:'this box expired ({when} after the last message) — create a new one',
+  errExpiredDays:'{n} day(s)', errExpiredHours:'{n}h',
+  errCreate:"Couldn't create: {m}", errSave:'Error saving: {m}', errDelete:'Error deleting: {m}',
+  errReset:'Error resetting: {m}', errUpdate:'Error refreshing: {m}',
+  errSaveName:"Couldn't save the name: {m}", errSaveCfg:"Couldn't save: {m}",
+  toastWriteSomething:'Write something 🙂', toastDemoNoSave:'Offline — demo mode does not save',
+  toastSent:'Block sent ✓', toastSaveFail:"Couldn't save — try again",
+  toastSeenLockedEdit:'Block already seen by the AI — cannot edit 🔒', toastSeenLocked:'Block already seen 🔒',
+  toastEmptyText:'Empty text', toastEdited:'Edited ✓',
+  delBlockConfirm:'Delete block #{id}? No way back.', toastBlockDeleted:'Block deleted ✓',
+  toastBlockSeenBlock:'The agent just saw that block — deletion blocked 🔒',
+  resetConfirm:'Reset box {code}?\n\n• Deletes ALL messages (including seen ones)\n• Zeroes the agent memory (seen → 0)\n• Clears comments and progress\n• The code and link stay THE SAME\n\nNo way back. Continue?',
+  toastReset:'Box reset ✓ — same link, new box', toastResetFail:"Couldn't reset — try again",
+  delBoxSeenBlock:'The agent has already seen messages — the box can no longer be deleted 🔒',
+  delBoxConfirm:'Delete box {code} and ALL messages? No way back.',
+  toastBoxDeleted:'Box deleted', toastBoxSeenBlock:'The agent just saw something — deletion blocked 🔒',
+  toastMarkedSeen:'Marked as seen ✓',
+  toastCfgSaved:'Settings saved ✓ — the agent obeys at the next checkpoint',
+  toastNameSaved:'Name saved ✓', toastNameRemoved:'Name removed ✓',
+  toastCopied:'Copied ✓', toastCopyManual:'Select and copy manually',
+  demoName:'Example project',
+  demoB1:'Start by building the product landing page', demoB2:'Use blue and white',
+  demoB3:'The logo came out small, make it a bit bigger', demoB4:'Change the "Buy" button to green',
+  demoComment:'Going with phosphor green on the logo — matches the rest and stays readable in both themes.',
+  demoP1:'Read the box: 4 blocks, 2 pending. Starting with the landing page.',
+  demoP2:'Landing built — logo enlarged and the "Buy" button is now "Subscribe".',
+  demoBanner:'🟡 No connection to the database — DEMO MODE (nothing is saved). On the published site, it works for real.',
+  bootNoDbBanner:'🟡 No connection to the database here — opening a box enters demo mode. On the published site, everything works.',
+  boxNote:'Box code: <b>{code}</b> · blocks (raw for agents): <code>{blocos}</code> · seen counter: <code>{visto}</code>'
+},
+'pt-BR':{
+  docTitle:'Caixa de Entrada do Agente', metaDesc:'Caixa de Entrada do Agente: mande mensagens e instruções para o seu agente de IA enquanto ele trabalha, sem interrompê-lo. Ele lê no próximo checkpoint e confirma como visto.',
+  homeTitle:'Início', brandTitle:'Caixa de Entrada', brandSub:'mensagens para o seu agente, sem interrompê-lo', live:'AO VIVO',
+  refresh:'Recarregar', themeTitle:'Alternar tema', agentMsgTitle:'Mensagem para o agente',
+  langBtnTitle:'Trocar idioma', langCur:'PT', langTitle:'Idioma',
+  langHint:'Escolha seu idioma. Dá pra trocar quando quiser pelo botão no topo.',
+  close:'Fechar', save:'Salvar', cancel:'Cancelar', copy:'Copiar', copyMsg:'Copiar mensagem', copyUrl:'Copiar só a URL',
+  renTitle:'✏️ Renomear caixa', renHint:'O nome aparece no painel, no terminal e na lista "Suas caixas" — o código e o link continuam os mesmos.',
+  renLabel:'nome (opcional, máx. 40)', namePlaceholder:'ex.: projeto site',
+  cfgTitle:'⚙️ Configurações do agente',
+  cfgHint:'Extras em que o agente escreve de volta. Ele relê a configuração a cada checkpoint — mudou aqui, ele obedece no próximo. Se o seu agente já comenta/reporta por conta própria no ambiente dele, deixe em <b>desativado</b> — os extras existem pra quem não tem esse retorno.',
+  cfgComentLabel:'💬 comentário nos blocos — nível de detalhe', cfgProgLabel:'📈 acompanhamento — nível de detalhe',
+  cfgWarn:'⚠️ Com os extras ligados o agente <b>escreve mais</b> — pode gastar <b>tokens adicionais da sua IA</b>. Desligue quando quiser.',
+  lvlOff:'desativado', lvlSimple:'simples', lvlMedium:'médio', lvlFull:'completo',
+  lvlSimpleHint:'simples — 1 frase', lvlMediumHint:'médio — equilibrado', lvlFullHint:'completo — detalhado',
+  heroTitle:'Sua caixa de entrada para o agente',
+  heroLead:'Crie uma caixa, mande o link pro seu agente uma única vez e escreva instruções quando quiser — ele lê no próximo checkpoint, sem interromper a execução.',
+  createTitle:'✨ Criar minha caixa', createHint:'Grátis, sem cadastro. Você recebe um link exclusivo da sua caixa.',
+  boxNameLabel:'nome da caixa (opcional)', ttlLabel:'apagar automaticamente após',
+  ttl24:'24 horas', ttl48:'48 horas', ttl72:'3 dias', ttl168:'7 dias (máximo)',
+  extrasLabel:'🤖 extras do agente — nível de cada um (muda quando quiser em ⚙️)',
+  comentShort:'💬 comentário', progShort:'📈 acompanhamento',
+  extrasWarn:'⚠️ Com os extras ligados o agente escreve mais — <b>pode gastar tokens adicionais da sua IA</b>. Se o seu agente já comenta/reporta por conta própria no ambiente dele, deixe em <b>desativado</b>.',
+  createBtn:'Criar minha caixa agora', creating:'Criando…',
+  haveTitle:'🔑 Já tenho uma caixa', haveHint:'Digite o código que você recebeu quando criou.',
+  codeAria:'Código da caixa', open:'Abrir', yourBoxes:'📬 Suas caixas',
+  how:'<b>Como funciona:</b> 1️⃣ crie a caixa e guarde seu link · 2️⃣ mande a mensagem pronta pro seu agente (uma vez só) · 3️⃣ escreva blocos quando quiser — o agente lê no próximo checkpoint, executa e marca como visto. ✅',
+  tabMsg:'📩 Mensagens', tabProg:'📈 Acompanhamento',
+  newTextAria:'Nova instrução para o agente', newTextPh:'Escreva uma instrução para o agente… (ex.: troca o botão pra azul)',
+  kbdSend:'Ctrl + ⏎ envia', send:'Enviar', levelLabel:'nível:',
+  cfgBtn:'⚙️ configurações', cfgBtnTitle:'Extras do agente: comentário, acompanhamento e nível de detalhe',
+  renameBtn:'✏️ renomear', renameBtnTitle:'Dá um nome à caixa — o código e o link não mudam',
+  resetBtn:'♻️ resetar caixa', resetBtnTitle:'Zera as mensagens e a memória do agente mantendo o MESMO código e link — a caixa volta a nascer',
+  delBtn:'🗑 excluir esta caixa', delBtnTitle:'Apaga a caixa e TODAS as mensagens — só é possível enquanto o agente não viu nada (visto = 0)',
+  ttlNote:'🕒 A caixa é apagada automaticamente no prazo que você escolheu (24h a 7 dias), contado da última mensagem.',
+  backPanel:'← voltar para o painel',
+  agentModalTitle:'🤖 Mensagem para o agente',
+  agentModalHint:'Envie <b>só isso</b> ao agente (uma única vez). As instruções completas moram no link.',
+  previewTerm:'👁 Pré-visualizar terminal',
+  createdTitle:'🎉 Sua caixa está pronta!',
+  createdHint:'Guarde o <b>código</b> e o <b>link</b> abaixo — eles são o acesso à sua caixa (quem tem o link, usa a caixa). Sua caixa será apagada automaticamente no prazo escolhido, contado da última mensagem.',
+  yourLink:'Seu link exclusivo', agentMsgLabel:'Mensagem para o seu agente (uma única vez)', openMyBox:'Abrir minha caixa →',
+  boxWord:'caixa', expired:'expirada', lessThanMin:'menos de 1min',
+  minhasCheckFail:'não deu pra checar agora (sem internet?)', minhasGone:'esta caixa já foi apagada',
+  minhasPending:'{n} pendente(s)', minhasUpToDate:'em dia ✓', expiresIn:'expira em {t}',
+  expiredCleanup:' (a limpeza diária remove)', forgetTitle:'Só esquece esta caixa na lista — não apaga nada do banco',
+  emptyTitle:'Caixa vazia', emptyHint:'Escreva a primeira instrução para o seu agente acima ☝️',
+  edit:'✏️ Editar', seenBtn:'✓ Visto', markSeenTitle:'Marca este bloco e os anteriores como vistos',
+  delBlockTitle:'Excluir este bloco (só antes do agente ver)', immutable:'imutável 🔒',
+  seenBadge:'✓ VISTO', newBadge:'NOVO', agentLabel:'agente:',
+  blocksCount:'{n} bloco(s)', waitingAgent:'{n} aguardando o agente 👀', allSeen:'tudo visto ✓',
+  termLive:'== STATUS AO VIVO ==============================',
+  termBox:'caixa:', termSeenUpTo:'visto ate:', termPending:'pendentes:', termBlocks:'blocos:',
+  termExpires:'expira:', termWindow:'prazo', termExtras:'extras:', termComment:'coment', termProgress:'prog',
+  termEmpty:'(caixa vazia — nenhuma mensagem ainda)', termSeen:'visto  ✓', termNew:'NOVO', termNextPending:'  ◀── pendente',
+  progUpdates:'{n} atualizações', progUpdate:'{n} atualização', progLatestFirst:' · mais recente primeiro',
+  progOnEmpty:'ligado — o agente posta no primeiro checkpoint',
+  progOff:'desligado — ligue em ⚙️ configurações (o agente passa a postar no próximo checkpoint)',
+  progEmptyTitle:'Nada por aqui ainda',
+  progEmptyOn:'O agente posta o que está fazendo e o que conseguiu a cada checkpoint.',
+  progEmptyOff:'Ligue o acompanhamento nas ⚙️ configurações para o agente prestar contas aqui.',
+  errDbUnavailable:'banco indisponível (sem internet?)', errNoFreeCode:'não consegui achar código livre, tente de novo',
+  errCodeLen:'código deve ter 8 caracteres', errCodeNotFound:'código não encontrado — confira e tente de novo',
+  errExpiredBox:'esta caixa expirou (venceu {when} após a última mensagem) — crie uma nova',
+  errExpiredDays:'{n} dia(s)', errExpiredHours:'{n}h',
+  errCreate:'Não deu para criar: {m}', errSave:'Erro ao salvar: {m}', errDelete:'Erro ao excluir: {m}',
+  errReset:'Erro ao resetar: {m}', errUpdate:'Erro ao atualizar: {m}',
+  errSaveName:'Não consegui salvar o nome: {m}', errSaveCfg:'Não consegui salvar: {m}',
+  toastWriteSomething:'Escreva algo 🙂', toastDemoNoSave:'Sem conexão — modo demo não grava',
+  toastSent:'Bloco enviado ✓', toastSaveFail:'Não consegui salvar — tente de novo',
+  toastSeenLockedEdit:'Bloco já visto pela IA — não pode editar 🔒', toastSeenLocked:'Bloco já visto 🔒',
+  toastEmptyText:'Texto vazio', toastEdited:'Editado ✓',
+  delBlockConfirm:'Excluir o bloco #{id}? Não tem volta.', toastBlockDeleted:'Bloco excluído ✓',
+  toastBlockSeenBlock:'O agente acabou de ver esse bloco — exclusão bloqueada 🔒',
+  resetConfirm:'Resetar a caixa {code}?\n\n• Apaga TODAS as mensagens (inclusive as já vistas)\n• Zera a memória do agente (visto → 0)\n• Limpa comentários e acompanhamento\n• O código e o link continuam OS MESMOS\n\nSem volta. Continuar?',
+  toastReset:'Caixa resetada ✓ — mesmo link, caixa nova', toastResetFail:'Não consegui resetar — tente de novo',
+  delBoxSeenBlock:'O agente já viu mensagens — a caixa não pode mais ser excluída 🔒',
+  delBoxConfirm:'Excluir a caixa {code} e TODAS as mensagens? Não tem volta.',
+  toastBoxDeleted:'Caixa excluída', toastBoxSeenBlock:'O agente acabou de ver algo — exclusão bloqueada 🔒',
+  toastMarkedSeen:'Marcado como visto ✓',
+  toastCfgSaved:'Configuração salva ✓ — o agente obedece no próximo checkpoint',
+  toastNameSaved:'Nome salvo ✓', toastNameRemoved:'Nome removido ✓',
+  toastCopied:'Copiado ✓', toastCopyManual:'Selecione e copie manualmente',
+  demoName:'Projeto exemplo',
+  demoB1:'Comece montando a landing page do produto', demoB2:'Use as cores azul e branco',
+  demoB3:'O logo ficou pequeno, aumenta um pouco', demoB4:'Troca o botão "Comprar" para a cor verde',
+  demoComment:'Vou de verde-fósforo no logo — combina com o resto e fica legível nos dois temas.',
+  demoP1:'Li a caixa: 4 blocos, 2 pendentes. Começando pela landing page.',
+  demoP2:'Landing montada — logo ampliado e botão "Comprar" agora é "Assinar".',
+  demoBanner:'🟡 Sem conexão com o banco — MODO DEMONSTRAÇÃO (nada é gravado). No site publicado, funciona de verdade.',
+  bootNoDbBanner:'🟡 Sem conexão com o banco aqui — ao abrir uma caixa entrará em modo demonstração. No site publicado, tudo funciona.',
+  boxNote:'Código da caixa: <b>{code}</b> · blocos (raw p/ agentes): <code>{blocos}</code> · visto: <code>{visto}</code>'
+}};
+let LANG=store.get('caixa-agente-lang')==='pt-BR'?'pt-BR':'en';
+function t(k,vars){ let v=(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;
+  if(vars) for(const x in vars) v=v.split('{'+x+'}').join(vars[x]); return v; }
+function nivelLabel(v){ return t(v==='simples'?'lvlSimple':v==='medio'?'lvlMedium':v==='completo'?'lvlFull':'lvlOff'); }
+function applyLang(lang){
+  LANG=lang==='pt-BR'?'pt-BR':'en';
+  document.documentElement.lang=LANG;
+  document.title=t('docTitle');
+  const md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',t('metaDesc'));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{ el.innerHTML=t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{ el.title=t(el.dataset.i18nTitle); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ el.setAttribute('aria-label',t(el.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{ el.placeholder=t(el.dataset.i18nPlaceholder); });
+  const bl=$('#btn-lang'); if(bl){ bl.title=t('langBtnTitle'); bl.setAttribute('aria-label',t('langBtnTitle')); }
+  const lc=$('#lang-cur'); if(lc) lc.textContent=t('langCur');
+  document.querySelectorAll('.lang-opt').forEach(o=>o.setAttribute('aria-checked',String(o.dataset.lang===LANG)));
+  const b=$('#banner');
+  if(b&&!b.hidden&&b.dataset.i18nKey) b.textContent=t(b.dataset.i18nKey);
+  if(typeof S!=='undefined'){
+    if(S.code) updateChip();
+    if(S.view&&S.view!=='home') renderAll();
+    else if(!$('#minhas-wrap').hidden) renderMinhas();
+    if(S.code&&!$('#m-agent').hidden){ $('#msg-out').value=buildAgentMsg(S.code); renderBoxNote(); }
+    const last=$('#btn-create')&&$('#btn-create').dataset.last;
+    if(last&&!$('#m-created').hidden) $('#new-msg').value=buildAgentMsg(last);
+  }
+}
+function setLang(lang){ applyLang(lang); store.set('caixa-agente-lang',LANG); }
+let langReturnFocus=null;
+function abrirPicker(){
+  langReturnFocus=document.activeElement;
+  document.querySelectorAll('.lang-opt').forEach(o=>o.setAttribute('aria-checked',String(o.dataset.lang===LANG)));
+  $('#m-lang').hidden=false;
+  const sel=document.querySelector('.lang-opt[aria-checked="true"]')||document.querySelector('.lang-opt');
+  if(sel) sel.focus();
+}
+function fecharPicker(){
+  if(!store.get('caixa-agente-lang')) setLang('en');   /* first open: closing = English */
+  $('#m-lang').hidden=true;
+  if(langReturnFocus&&langReturnFocus.focus&&langReturnFocus!==document.body) langReturnFocus.focus();
+}
+function renderBoxNote(){
+  $('#box-note').innerHTML=t('boxNote',{code:esc(S.code),blocos:esc(blocosUrl(S.code)),visto:esc(vistoUrl(S.code))});
+}
+
 const siteUrl=()=>location.origin+location.pathname;
 function boxUrl(code){ return siteUrl()+'?c='+code; }
 function termUrl(code){ return siteUrl()+'?c='+code+'#terminal'; }
@@ -638,24 +901,44 @@ function applyVal(v){
   S.blocks=b; S.seen=seen; S.nome=nome; S.criado=cri; S.ttl=ttlDe(v); S.cfg=cfg; S.coment=com; S.prog=pr;
   return changed;
 }
-async function criarCaixaFB(nome,ttlHoras,cfg){
-  if(!db) throw new Error('banco indisponível (sem internet?)');
+function initCaixa(nome,ttlHoras,cfg,agora){
   const n=sanitizeNome(nome);
   const ttl=ttlDe({ttlHoras});
-  const pn=n=>NIVEIS.includes(n)?n:null;
+  const pn=x=>NIVEIS.includes(x)?x:null;
   const cn=pn(cfg&&cfg.comentNivel), pg=pn(cfg&&cfg.progNivel);
-  const c={coment:!!cn, comentNivel:cn, prog:!!pg, progNivel:pg};
+  const init={blocos:HEADER_TXT, visto:0, criado:(typeof agora==='number'?agora:Date.now()), ttlHoras:ttl,
+    cfg:{coment:!!cn, comentNivel:cn, prog:!!pg, progNivel:pg}};
+  if(n) init.nome=n;
+  return init;
+}
+/* delete decision, pure: null deletes the node, undefined aborts the
+   transaction (agent already saw something). Used by delBox. */
+function transacaoExcluir(cur){
+  if(!cur) return null;
+  if((cur.visto||0)>0) return undefined;
+  return null;
+}
+/* expiry decision, pure with an injectable clock: a permanent box
+   (permanente:true in the database) NEVER expires. Used by openBox. */
+function expirada(v,agora){
+  if(!v||v.permanente===true) return false;
+  const cri=(typeof v.criado==='number'&&v.criado>0)?v.criado:0;
+  return !!cri && ((typeof agora==='number'?agora:Date.now())-cri > ttlDe(v)*3600000);
+}
+async function criarCaixaFB(nome,ttlHoras,cfg){
+  if(!db) throw new Error(t('errDbUnavailable'));
+  const n=sanitizeNome(nome);
+  const ttl=ttlDe({ttlHoras});
   let code,tries=0;
   while(true){
     code=gerarCodigo();
-    const init={blocos:HEADER_TXT, visto:0, criado:Date.now(), ttlHoras:ttl, cfg:c};
-    if(n) init.nome=n;
+    const init=initCaixa(nome,ttlHoras,cfg);
     const res=await db.ref('boxes/'+code).transaction(cur=>{
       if(cur) return;                       /* código ocupado → tenta outro */
       return init;
     });
     if(res.committed) break;
-    if(++tries>5) throw new Error('não consegui achar código livre, tente de novo');
+    if(++tries>5) throw new Error(t('errNoFreeCode'));
   }
   return {code,nome:n,ttl};
 }
@@ -670,13 +953,13 @@ function expiraInfo(v,agora){
   const resta=base? base+ttlH*3600000-(agora||Date.now()) : 0;
   let txt;
   if(!base) txt='—';
-  else if(resta<=0) txt='expirada';
+  else if(resta<=0) txt=t('expired');
   else{
     const m=Math.floor(resta/60000), d=Math.floor(m/1440), h=Math.floor((m%1440)/60);
     if(d>=1) txt=d+'d '+String(h).padStart(2,'0')+'h';
     else if(h>=1) txt=h+'h '+String(m%60).padStart(2,'0')+'min';
     else if(m>=1) txt=m+'min';
-    else txt='menos de 1min';
+    else txt=t('lessThanMin');
   }
   return {ttlH,resta,txt};
 }
@@ -699,7 +982,7 @@ function minhasRm(code){
 }
 function updateChip(){
   if(!S.code) return;
-  $('#codechip').textContent=(S.nome?S.nome+' · ':'')+'caixa '+S.code;
+  $('#codechip').textContent=(S.nome?S.nome+' · ':'')+t('boxWord')+' '+S.code;
 }
 async function renderMinhas(){
   const wrap=$('#minhas-wrap'), box=$('#minhas');
@@ -717,16 +1000,16 @@ async function renderMinhas(){
     const nome=(v&&typeof v.nome==='string'&&v.nome)||it.n||'';
     const el=document.createElement('div'); el.className='card minha';
     let st;
-    if(erro) st='não deu pra checar agora (sem internet?)';
-    else if(!v) st='esta caixa já foi apagada';
+    if(erro) st=t('minhasCheckFail');
+    else if(!v) st=t('minhasGone');
     else{
       const b=parseBlocks(typeof v.blocos==='string'?v.blocos:'');
       const pend=b.filter(x=>x.id>(parseSeenLine(v.visto))).length;
       const ei=expiraInfo(v,agora);
-      st=(pend?pend+' pendente'+(pend>1?'s':''):'em dia ✓')+' · expira em '+ei.txt+(ei.txt==='expirada'?' (a limpeza diária remove)':'');
+      st=(pend?t('minhasPending',{n:pend}):t('minhasUpToDate'))+' · '+t('expiresIn',{t:ei.txt})+(ei.resta<=0&&ei.txt!== '—'?t('expiredCleanup'):'');
     }
-    el.innerHTML=`<h3>${esc(nome||('caixa '+it.c))}</h3>${nome?`<div class="code">${esc(it.c)}</div>`:''}<p class="st">${esc(st)}</p>
-      <div class="row"><button class="btn abrir">Abrir</button><button class="btn x" title="Só esquece esta caixa na lista — não apaga nada do banco">✕</button></div>`;
+    el.innerHTML=`<h3>${esc(nome||(t('boxWord')+' '+it.c))}</h3>${nome?`<div class="code">${esc(it.c)}</div>`:''}<p class="st">${esc(st)}</p>
+      <div class="row"><button class="btn abrir">${esc(t('open'))}</button><button class="btn x" title="${esc(t('forgetTitle'))}">✕</button></div>`;
     el.querySelector('.abrir').onclick=async()=>{ try{ await openBox(it.c); }catch(e){ toast(e.message); } };
     el.querySelector('.x').onclick=()=>{ minhasRm(it.c); renderMinhas(); };
     box.appendChild(el);
@@ -747,7 +1030,7 @@ function progContent(es){
 }
 
 /* ============ instruções da caixa ============ */
-function buildInstructions(code){
+function buildInstructionsPt(code){
 return `================================================================
 CAIXA DE ENTRADA DO AGENTE (código ${code}) — PROTOCOLO OFICIAL
 ================================================================
@@ -843,11 +1126,121 @@ morre por causa da caixa.
 ================================================================
 `;
 }
-function buildAgentMsg(code){
+function buildAgentMsgPt(code){
 return `Você tem uma CAIXA DE ENTRADA por onde eu envio instruções a qualquer momento, sem interromper seu trabalho.
 1) Leia agora o protocolo completo (vale para sempre): ${termUrl(code)}
 2) Se você só lê texto puro: seus blocos estão em ${blocosUrl(code)} e sua memória em ${vistoUrl(code)}
 Siga o protocolo: consulte a caixa a cada checkpoint e nunca encerre sem esvaziá-la.`;
+}
+
+
+function buildInstructions(code){
+  if(LANG==='pt-BR') return buildInstructionsPt(code);
+return `================================================================
+AGENT INBOX (code ${code}) — OFFICIAL PROTOCOL
+================================================================
+Your HUMAN OPERATOR sends you instructions through here, at any
+moment, WITHOUT interrupting your run. This document is the
+official source of the rules. Check it at every checkpoint.
+
+-- ADDRESSES (fixed, valid forever; no token, no login) -------
+BLOCKS  (operator instructions) — GET returns the whole string:
+  ${blocosUrl(code)}
+SEEN    (your progress memory) — GET returns a number:
+  ${vistoUrl(code)}
+Operator panel (for humans only, you do not need it):
+  ${termUrl(code)}
+(The field names blocos/visto/criado/cfg/coment/progresso are
+stored data keys — they never change with the interface language.)
+
+-- FORMAT -----------------------------------------------------
+blocos is a string; each instruction is one line
+  #N | date time | text
+Higher numbers = more recent.
+visto is a number: everything with id <= visto has already been
+processed by you. It is YOUR memory between sessions — start
+every session by reading visto and blocos, and build the pending
+list (id > visto).
+
+-- WHEN TO CHECK THE BOX --------------------------------------
+1. START: read both addresses and build the pending list.
+2. PERIODIC CHECKPOINT: every ~5 finished steps (or ~10
+   minutes), re-read the box.
+3. MANDATORY FINAL CHECKPOINT (draining): when finishing the
+   task, run the pending items -> mark seen -> re-read.
+   If there are new blocks, run and mark again. Repeat
+   until a read brings NOTHING new. Only then wrap up.
+   No operator instruction may be left unanswered
+   when the task ends.
+
+-- EXTRAS (comment and progress feed) -------------------------
+Before using them, READ the box settings (at every checkpoint):
+  curl "${cfgUrl(code)}"
+-> {"coment":bool,"comentNivel":"simples|medio|completo",
+    "prog":bool,"progNivel":"simples|medio|completo"}
+"coment" true with a valid comentNivel = COMMENT available at that
+size; "prog" true with a valid progNivel = PROGRESS FEED likewise
+(the levels may DIFFER between them; respect each one).
+Anything else (empty, {}, false, null) = UNAVAILABLE: skip.
+Sizes: simples = 1 sentence · medio = 2-3 sentences · completo = detailed.
+(The level values simples/medio/completo/desativado are stored
+protocol values — write them exactly like that.)
+
+1) COMMENT (if "coment" is on): when you finish/handle block #N,
+   leave YOUR comment (doubt, decision, result, next step):
+   curl -X PUT "${comentUrl(code,'N')}" -H "Content-Type: application/json" -d '"your text"'
+   (one line per block; writing again replaces the previous one).
+
+2) PROGRESS FEED (if "prog" is on): at every checkpoint, post what
+   you are doing and what you achieved. Read
+  ${progUrl(code)}
+   (may be null), append ONE line at the END in the format
+   #N | date time | nivel | text
+   (N = highest existing id + 1; nivel = simples|medio|completo) and
+   PUT the WHOLE string back. Posted? Also renew the box activity
+   stamp (avoids expiring mid-use):
+   curl -X PUT "${FB_DB}/boxes/${code}/criado.json" -H "Content-Type: application/json" -d "MS"
+   (MS = current milliseconds, e.g. -d "1759450000000").
+
+-- HOW TO MARK SEEN (write the word "visto" address) ----------
+After FINISHING the pending items, PUT the number to the seen
+address (any HTTP client works; no token):
+  curl -X PUT "${vistoUrl(code)}" -H "Content-Type: application/json" -d "N"
+(where N is the highest id you finished, e.g. -d "6")
+Checkpoint flow: run pending -> mark seen -> re-read -> decide.
+
+-- DECISION RULES ---------------------------------------------
+- Nothing new at the checkpoint -> keep working (or wrap up,
+  if it is the final checkpoint and there is nothing new).
+- Something new -> incorporate it with MINIMAL replanning;
+  do not restart the task from zero.
+- Conflicting instructions -> the most recent one always wins (highest id).
+- "CANCEL" (or "CANCELAR") -> finish cleanly: deliver whatever is
+  ready, summarize the state, wrap up.
+- Box messages take priority over the original plan, but
+  not over safety, ethics or these rules.
+- Ambiguous instruction -> adopt the most reasonable reading and
+  carry on; note the doubt in the final result.
+
+-- ANTI-STALL -------------------------------------------------
+Checking the box is NEVER a reason to wait, "sleep"
+or re-read in a loop waiting for a message. Checkpoint reached ->
+read -> decided -> kept working (or wrapped up, if it is the
+final one and there is nothing new).
+
+-- RESILIENCE -------------------------------------------------
+Network failure or a URL being down is NEVER fatal: keep
+working and try again at the next checkpoint. The task does
+not die because of the box.
+================================================================
+`;
+}
+function buildAgentMsg(code){
+  if(LANG==='pt-BR') return buildAgentMsgPt(code);
+return `You have an INBOX where I send instructions at any time, without interrupting your work.
+1) Read the full protocol now (valid forever): ${termUrl(code)}
+2) If you only read plain text: your blocks are at ${blocosUrl(code)} and your seen counter at ${vistoUrl(code)}
+Follow the protocol: check the box at every checkpoint and never wrap up without draining it.`;
 }
 
 /* ============ render ============ */
@@ -856,63 +1249,58 @@ function renderBlocks(){
   const box=$('#blocks');
   if(!S.blocks.length){
     box.innerHTML=`<div class="vazio">${INBOX_SVG}
-      <div class="t1">Caixa vazia</div>
-      <div class="t2">Escreva a primeira instrução para o seu agente acima ☝️</div></div>`;
+      <div class="t1">${esc(t('emptyTitle'))}</div>
+      <div class="t2">${esc(t('emptyHint'))}</div></div>`;
   } else box.innerHTML=S.blocks.map(b=>{
     const visto=b.id<=S.seen;
     const acts = S.editId===b.id
       ? `<textarea id="ed-${b.id}">${esc(b.text)}</textarea>
-         <div class="acts"><button class="btn primary" onclick="saveEdit(${b.id})">Salvar</button>
-         <button class="btn" onclick="cancelEdit()">Cancelar</button></div>`
+         <div class="acts"><button class="btn primary" onclick="saveEdit(${b.id})">${esc(t('save'))}</button>
+         <button class="btn" onclick="cancelEdit()">${esc(t('cancel'))}</button></div>`
       : `<div class="texto">${esc(b.text)}</div>`
-        + (visto?'':`<div class="acts"><button class="btn" onclick="startEdit(${b.id})">✏️ Editar</button>
-           <button class="btn" onclick="markSeen(${b.id})" title="Marca este bloco e os anteriores como vistos">✓ Visto</button>
-           <button class="btn" onclick="delBlock(${b.id})" title="Excluir este bloco (só antes do agente ver)">🗑</button></div>`);
+        + (visto?'':`<div class="acts"><button class="btn" onclick="startEdit(${b.id})">${esc(t('edit'))}</button>
+           <button class="btn" onclick="markSeen(${b.id})" title="${esc(t('markSeenTitle'))}">${esc(t('seenBtn'))}</button>
+           <button class="btn" onclick="delBlock(${b.id})" title="${esc(t('delBlockTitle'))}">🗑</button></div>`);
     return `<div class="bloco ${visto?'visto':'novo'}">
       <div class="top"><span class="idchip">#${b.id}</span>
-      <span class="meta">${esc(b.ts)}${visto?' · imutável 🔒':''}</span>
-      <span class="badge ${visto?'visto':'novo'}">${visto?'✓ VISTO':'NOVO'}</span></div>
-      ${acts}${S.coment[b.id]?`<div class="agcom">💬 <b>agente:</b> ${esc(String(S.coment[b.id]))}</div>`:''}</div>`;
+      <span class="meta">${esc(b.ts)}${visto?' · '+esc(t('immutable')):''}</span>
+      <span class="badge ${visto?'visto':'novo'}">${esc(visto?t('seenBadge'):t('newBadge'))}</span></div>
+      ${acts}${S.coment[b.id]?`<div class="agcom">💬 <b>${esc(t('agentLabel'))}</b> ${esc(String(S.coment[b.id]))}</div>`:''}</div>`;
   }).join('');
   const p=pendentes().length;
   $('#pending').textContent = S.blocks.length
-    ? `${S.blocks.length} bloco(s) · ${p? p+' aguardando o agente 👀' : 'tudo visto ✓'}` : '';
+    ? t('blocksCount',{n:S.blocks.length})+' · '+(p? t('waitingAgent',{n:p}) : t('allSeen')) : '';
 }
 function renderTerminal(){
   const pend=pendentes(), prox=pend.length?pend[0].id:null;
   const linhas=S.blocks.map(b=>{
     const v=b.id<=S.seen;
-    return `#${String(b.id).padEnd(3)} | ${b.ts} | ${v?'visto  ✓':'NOVO'+(b.id===prox?'  ◀── pendente':'')}\n     ${b.text}`;
-  }).join('\n\n')||'(caixa vazia — nenhuma mensagem ainda)';
+    return `#${String(b.id).padEnd(3)} | ${b.ts} | ${v?t('termSeen'):t('termNew')+(b.id===prox?t('termNextPending'):'')}\n     ${b.text}`;
+  }).join('\n\n')||t('termEmpty');
   $('#term-out').textContent =
-`== STATUS AO VIVO ==============================
-caixa: ${S.nome?S.nome+' · ':''}${S.code}   visto ate: #${S.seen}   pendentes: ${pend.length}   blocos: ${S.blocks.length}
-expira: ${expiraInfo({criado:S.criado,ttlHoras:S.ttl}).txt}${S.criado?' · prazo '+ttlDe({ttlHoras:S.ttl})+'h':''}
-extras: coment ${S.cfg.coment?(S.cfg.comentNivel||'medio'):'desativado'} · prog ${S.cfg.prog?(S.cfg.progNivel||'medio'):'desativado'}
-================================================
-
-== BLOCOS (mensagens do operador) ==============
-
-${linhas}
-
-` + buildInstructions(S.code);
+t('termLive')+'\n'+
+t('termBox')+' '+(S.nome?S.nome+' · ':'')+S.code+'   '+t('termSeenUpTo')+' #'+S.seen+'   '+t('termPending')+' '+pend.length+'   '+t('termBlocks')+' '+S.blocks.length+'\n'+
+t('termExpires')+' '+expiraInfo({criado:S.criado,ttlHoras:S.ttl}).txt+(S.criado?' · '+t('termWindow')+' '+ttlDe({ttlHoras:S.ttl})+'h':'')+'\n'+
+t('termExtras')+' '+t('termComment')+' '+nivelLabel(S.cfg.coment?(S.cfg.comentNivel||'medio'):null)+' · '+t('termProgress')+' '+nivelLabel(S.cfg.prog?(S.cfg.progNivel||'medio'):null)+'\n'+
+'================================================\n\n'+
+(LANG==='pt-BR'?'== BLOCOS (mensagens do operador) ==============':'== BLOCKS (operator messages) =================')+'\n\n'+
+linhas+'\n\n' + buildInstructions(S.code);
 }
 function renderProg(){
   const pn=$('#prog-nivel'), pbadge=$('#prog-badge');
-  const nvL=n=>n==='medio'?'médio':n;
   const on=S.cfg.prog;
-  if(pn) pn.textContent=on?(nvL(S.cfg.progNivel)||'médio'):'desativado';
+  if(pn) pn.textContent=nivelLabel(on?(S.cfg.progNivel||'medio'):null);
   if(pbadge) pbadge.className=on?('pb '+(S.cfg.progNivel||'medio')):'pb desativado';
   $('#prog-estado').textContent = on
-    ? (S.prog.length ? S.prog.length+(S.prog.length>1?' atualizações':' atualização')+' · mais recente primeiro' : 'ligado — o agente posta no primeiro checkpoint')
-    : 'desligado — ligue em ⚙️ configurações (o agente passa a postar no próximo checkpoint)';
+    ? (S.prog.length ? t(S.prog.length>1?'progUpdates':'progUpdate',{n:S.prog.length})+t('progLatestFirst') : t('progOnEmpty'))
+    : t('progOff');
   const es=[...S.prog].reverse();
   $('#prog-lista').innerHTML = es.length ? es.map(e=>
     `<div class="prog"><div class="top"><span class="idchip">#${e.id}</span>
       <span class="meta">${esc(e.ts)}</span>
-      <span class="pb ${e.nivel}">${e.nivel==='simples'?'simples':e.nivel==='medio'?'médio':'completo'}</span></div>
+      <span class="pb ${e.nivel}">${esc(nivelLabel(e.nivel))}</span></div>
       <div class="texto">${esc(e.text)}</div></div>`).join('')
-    : `<div class="vazio"><div class="t1">Nada por aqui ainda</div><div class="t2">${on?'O agente posta o que está fazendo e o que conseguiu a cada checkpoint.':'Ligue o acompanhamento nas ⚙️ configurações para o agente prestar contas aqui.'}</div></div>`;
+    : `<div class="vazio"><div class="t1">${esc(t('progEmptyTitle'))}</div><div class="t2">${esc(on?t('progEmptyOn'):t('progEmptyOff'))}</div></div>`;
 }
 function setTab(t){
   S.progTab=(t==='prog');
@@ -944,7 +1332,7 @@ function goHome(){
 }
 async function openBox(codeRaw,opts={}){
   const code=normalizeCode(codeRaw);
-  if(code.length!==8) throw new Error('código deve ter 8 caracteres');
+  if(code.length!==8) throw new Error(t('errCodeLen'));
   const fcode=fmtCode(code);
   if(!db){ enterDemo(); S.code=fcode; showView(opts.hash==='#terminal'?'terminal':'box'); renderAll(); return; }
   if(boxRef) boxRef.off();
@@ -955,19 +1343,18 @@ async function openBox(codeRaw,opts={}){
   try{ snap=await boxRef.once('value'); }
   catch(e){ enterDemo(); showView(opts.hash==='#terminal'?'terminal':'box'); renderAll(); return; }
   if(!snap||!snap.exists()){
-    boxRef=null; throw new Error('código não encontrado — confira e tente de novo');
+    boxRef=null; throw new Error(t('errCodeNotFound'));
   }
   const val=snap.val()||{};
   const cri=(typeof val.criado==='number')?val.criado:0;
   const ttlH=ttlDe(val);
-  if(cri&&Date.now()-cri>ttlH*3600000){
-    if(val.permanente===true){
-      /* caixa permanente (nó marcado com permanente:true no banco): nunca se apaga — renovar e seguir. Nenhum código fica hardcoded neste arquivo público. */
-      try{ await boxRef.child('criado').set(Date.now()); }catch(e){}
-    }else{
-      boxRef.off(); try{ await boxRef.remove(); }catch(e){}
-      boxRef=null; throw new Error(`esta caixa expirou (venceu ${ttlH>=24?(ttlH/24)+' dia'+(ttlH>24?'s':'')+' após':ttlH+'h após'} a última mensagem) — crie uma nova`);
-    }
+  if(cri&&Date.now()-cri>ttlH*3600000&&val.permanente===true){
+    /* permanent box (node marked permanente:true in the database): never
+       deleted — renew and carry on. No code is hardcoded in this public file. */
+    try{ await boxRef.child('criado').set(Date.now()); }catch(e){}
+  }else if(expirada(val)){
+    boxRef.off(); try{ await boxRef.remove(); }catch(e){}
+    boxRef=null; throw new Error(t('errExpiredBox',{when:ttlH>=24?t('errExpiredDays',{n:ttlH/24}):t('errExpiredHours',{n:ttlH})}));
   }
   applyVal(snap.val());
   minhasAdd(fcode,S.nome); updateChip();
@@ -978,8 +1365,8 @@ async function openBox(codeRaw,opts={}){
 
 /* ============ ações ============ */
 async function send(){
-  const ta=$('#new-text'), text=ta.value.trim(); if(!text){toast('Escreva algo 🙂');return;}
-  if(!boxRef){ toast('Sem conexão — modo demo não grava'); return; }
+  const ta=$('#new-text'), text=ta.value.trim(); if(!text){toast(t('toastWriteSomething'));return;}
+  if(!boxRef){ toast(t('toastDemoNoSave')); return; }
   $('#btn-send').disabled=true;
   try{
     const res=await boxRef.child('blocos').transaction(cur=>{
@@ -988,31 +1375,31 @@ async function send(){
       blocks.push({id,ts:fmt(),text});
       return blocosContent(blocks);
     });
-    if(res.committed){ ta.value=''; boxRef.child('criado').set(Date.now()).catch(()=>{}); toast('Bloco enviado ✓'); }
-    else toast('Não consegui salvar — tente de novo');
-  }catch(e){ banner('Erro ao salvar: '+e.message,'erro'); }
+    if(res.committed){ ta.value=''; boxRef.child('criado').set(Date.now()).catch(()=>{}); toast(t('toastSent')); }
+    else toast(t('toastSaveFail'));
+  }catch(e){ banner(t('errSave',{m:e.message}),'erro'); }
   $('#btn-send').disabled=false; renderAll();
 }
-function startEdit(id){ if(id<=S.seen){toast('Bloco já visto pela IA — não pode editar 🔒');return;} S.editId=id; renderBlocks(); }
+function startEdit(id){ if(id<=S.seen){toast(t('toastSeenLockedEdit'));return;} S.editId=id; renderBlocks(); }
 function cancelEdit(){ S.editId=null; renderBlocks(); }
 async function saveEdit(id){
-  if(id<=S.seen){ toast('Bloco já visto 🔒'); return; }
-  const nv=$('#ed-'+id).value.trim(); if(!nv){toast('Texto vazio');return;}
-  if(!boxRef){ toast('Sem conexão — modo demo não grava'); return; }
+  if(id<=S.seen){ toast(t('toastSeenLocked')); return; }
+  const nv=$('#ed-'+id).value.trim(); if(!nv){toast(t('toastEmptyText'));return;}
+  if(!boxRef){ toast(t('toastDemoNoSave')); return; }
   try{
     const res=await boxRef.child('blocos').transaction(cur=>{
       const blocks=parseBlocks(cur||'');
       const b=blocks.find(x=>x.id===id); if(!b) return;
       b.text=nv; return blocosContent(blocks);
     });
-    if(res.committed){ S.editId=null; boxRef.child('criado').set(Date.now()).catch(()=>{}); toast('Editado ✓'); }
-    else toast('Não consegui salvar — tente de novo');
-  }catch(e){ S.editId=null; banner('Erro ao salvar: '+e.message,'erro'); }
+    if(res.committed){ S.editId=null; boxRef.child('criado').set(Date.now()).catch(()=>{}); toast(t('toastEdited')); }
+    else toast(t('toastSaveFail'));
+  }catch(e){ S.editId=null; banner(t('errSave',{m:e.message}),'erro'); }
   renderAll();
 }
 async function delBlock(id){
-  if(!boxRef){ toast('Sem conexão — modo demo não grava'); return; }
-  if(!confirm(`Excluir o bloco #${id}? Não tem volta.`)) return;
+  if(!boxRef){ toast(t('toastDemoNoSave')); return; }
+  if(!confirm(t('delBlockConfirm',{id}))) return;
   try{
     const res=await boxRef.transaction(cur=>{
       if(!cur) return undefined;
@@ -1022,78 +1409,74 @@ async function delBlock(id){
       cur.blocos=blocosContent(blocks.filter(x=>x.id!==id));
       return cur;
     });
-    if(res.committed) toast('Bloco excluído ✓');
-    else toast('O agente acabou de ver esse bloco — exclusão bloqueada 🔒');
-  }catch(e){ banner('Erro ao excluir: '+e.message,'erro'); }
+    if(res.committed) toast(t('toastBlockDeleted'));
+    else toast(t('toastBlockSeenBlock'));
+  }catch(e){ banner(t('errDelete',{m:e.message}),'erro'); }
   renderAll();
 }
 async function resetBox(){
-  if(!boxRef){ toast('Sem conexão — modo demo não grava'); return; }
-  if(!confirm(`Resetar a caixa ${S.code}?\n\n• Apaga TODAS as mensagens (inclusive as já vistas)\n• Zera a memória do agente (visto → 0)\n• Limpa comentários e acompanhamento\n• O código e o link continuam OS MESMOS\n\nSem volta. Continuar?`)) return;
+  if(!boxRef){ toast(t('toastDemoNoSave')); return; }
+  if(!confirm(t('resetConfirm',{code:S.code}))) return;
   try{
     const res=await boxRef.transaction(cur=>{
       const nx={blocos:HEADER_TXT, visto:0, criado:Date.now()};
       if(cur){ if(cur.nome) nx.nome=cur.nome; if(cur.ttlHoras) nx.ttlHoras=cur.ttlHoras; if(cur.cfg) nx.cfg=cur.cfg; }
       return nx;
     });
-    if(res.committed){ S.editId=null; toast('Caixa resetada ✓ — mesmo link, caixa nova'); }
-    else toast('Não consegui resetar — tente de novo');
-  }catch(e){ banner('Erro ao resetar: '+e.message,'erro'); }
+    if(res.committed){ S.editId=null; toast(t('toastReset')); }
+    else toast(t('toastResetFail'));
+  }catch(e){ banner(t('errReset',{m:e.message}),'erro'); }
   renderAll();
 }
 async function delBox(){
   if(!boxRef) return;
-  if(S.seen>0){ toast('O agente já viu mensagens — a caixa não pode mais ser excluída 🔒'); return; }
-  if(!confirm(`Excluir a caixa ${S.code} e TODAS as mensagens? Não tem volta.`)) return;
+  if(S.seen>0){ toast(t('delBoxSeenBlock')); return; }
+  if(!confirm(t('delBoxConfirm',{code:S.code}))) return;
   try{
-    const res=await boxRef.transaction(cur=>{
-      if(!cur) return null;                          /* já não existe */
-      if((cur.visto||0)>0) return undefined;         /* agente já processou algo -> aborta */
-      return null;                                   /* exclui o nó inteiro */
-    });
-    if(res.committed){ boxRef.off(); boxRef=null; minhasRm(S.code); toast('Caixa excluída'); goHome(); }
-    else toast('O agente acabou de ver algo — exclusão bloqueada 🔒');
-  }catch(e){ banner('Erro ao excluir: '+e.message,'erro'); }
+    const res=await boxRef.transaction(transacaoExcluir);
+    if(res.committed){ boxRef.off(); boxRef=null; minhasRm(S.code); toast(t('toastBoxDeleted')); goHome(); }
+    else toast(t('toastBoxSeenBlock'));
+  }catch(e){ banner(t('errDelete',{m:e.message}),'erro'); }
 }
 async function markSeen(id){
-  if(!boxRef){ toast('Sem conexão — modo demo não grava'); return; }
+  if(!boxRef){ toast(t('toastDemoNoSave')); return; }
   try{
     const res=await boxRef.child('visto').transaction(cur=>Math.max(cur||0,id));
-    if(res.committed) toast('Marcado como visto ✓');
-  }catch(e){ banner('Erro ao salvar: '+e.message,'erro'); }
+    if(res.committed) toast(t('toastMarkedSeen'));
+  }catch(e){ banner(t('errSave',{m:e.message}),'erro'); }
   renderAll();
 }
 async function refresh(){
   if(!boxRef||S.demo) return;
   try{ const s=await boxRef.once('value'); if(applyVal(s.val())) renderAll(); banner(null); }
-  catch(e){ banner('Erro ao atualizar: '+e.message,'erro'); }
+  catch(e){ banner(t('errUpdate',{m:e.message}),'erro'); }
 }
 function enterDemo(){
   S.demo=true; S.blocks=parseBlocks(
-`#1 | ${fmt(new Date(Date.now()-36e5))} | Comece montando a landing page do produto
-#2 | ${fmt(new Date(Date.now()-18e5))} | Use as cores azul e branco
-#3 | ${fmt(new Date(Date.now()-6e5))} | O logo ficou pequeno, aumenta um pouco
-#4 | ${fmt()} | Troca o botão "Comprar" para a cor verde`);
-  S.seen=2; S.nome='Projeto exemplo'; S.criado=Date.now()-36e5; S.ttl=168;
+`#1 | ${fmt(new Date(Date.now()-36e5))} | ${t('demoB1')}
+#2 | ${fmt(new Date(Date.now()-18e5))} | ${t('demoB2')}
+#3 | ${fmt(new Date(Date.now()-6e5))} | ${t('demoB3')}
+#4 | ${fmt()} | ${t('demoB4')}`);
+  S.seen=2; S.nome=t('demoName'); S.criado=Date.now()-36e5; S.ttl=168;
   S.cfg={coment:true,comentNivel:'medio',prog:true,progNivel:'medio'};
-  S.coment={'2':'Vou de verde-fósforo no logo — combina com o resto e fica legível nos dois temas.'};
+  S.coment={'2':t('demoComment')};
   S.prog=parseProg(progContent([
-    {id:1,ts:fmt(new Date(Date.now()-30e5)),nivel:'medio',text:'Li a caixa: 4 blocos, 2 pendentes. Começando pela landing page.'},
-    {id:2,ts:fmt(),nivel:'simples',text:'Landing montada — logo ampliado e botão "Comprar" agora é "Assinar".'}
+    {id:1,ts:fmt(new Date(Date.now()-30e5)),nivel:'medio',text:t('demoP1')},
+    {id:2,ts:fmt(),nivel:'simples',text:t('demoP2')}
   ]));
-  banner('🟡 Sem conexão com o banco — MODO DEMONSTRAÇÃO (nada é gravado). No site publicado, funciona de verdade.');
+  banner(t('demoBanner'),null,'demoBanner');
 }
 
 /* ============ clipboard ============ */
 function copyText(t){
-  const done=()=>toast('Copiado ✓');
+  const done=()=>toast(t('toastCopied'));
   if(navigator.clipboard&&navigator.clipboard.writeText)
     navigator.clipboard.writeText(t).then(done).catch(()=>fallback());
   else fallback();
   function fallback(){
     const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
     ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){}
-    ta.remove(); toast(ok?'Copiado ✓':'Selecione e copie manualmente');
+    ta.remove(); toast(ok?t('toastCopied'):t('toastCopyManual'));
   }
 }
 
@@ -1117,8 +1500,24 @@ $('#new-text').addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key=
 $('#btn-refresh').onclick=refresh;
 $('#btn-home').onclick=goHome;
 $('#btn-theme').onclick=()=>applyTheme(S.theme==='dark'?'light':'dark');
+$('#btn-lang').onclick=abrirPicker;
+document.querySelectorAll('.lang-opt').forEach(o=>{
+  o.onclick=()=>{ setLang(o.dataset.lang); $('#m-lang').hidden=true;
+    if(langReturnFocus&&langReturnFocus.focus&&langReturnFocus!==document.body) langReturnFocus.focus(); };
+});
+$('#lang-close').onclick=fecharPicker;
+$('#m-lang').addEventListener('click',e=>{ if(e.target.id==='m-lang') fecharPicker(); });
+$('#m-lang').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ fecharPicker(); return; }
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp') return;
+  e.preventDefault();
+  const opts=[...document.querySelectorAll('.lang-opt')];
+  const i=opts.indexOf(document.activeElement);
+  const nx=opts[(i+(e.key==='ArrowDown'?1:-1)+opts.length)%opts.length];
+  if(nx) nx.focus();
+});
 $('#btn-create').onclick=async()=>{
-  const b=$('#btn-create'); b.disabled=true; b.textContent='Criando…';
+  const b=$('#btn-create'); b.disabled=true; b.textContent=t('creating');
   try{
     const cfgNew={comentNivel:$('#new-coment-nivel').value, progNivel:$('#new-prog-nivel').value};
     const {code,nome}=await criarCaixaFB($('#new-nome').value, parseInt($('#new-ttl').value,10), cfgNew);
@@ -1128,8 +1527,8 @@ $('#btn-create').onclick=async()=>{
     $('#new-msg').value=buildAgentMsg(code);
     $('#m-created').hidden=false;
     b.dataset.last=code;
-  }catch(e){ banner('Não deu para criar: '+e.message,'erro'); }
-  b.disabled=false; b.textContent='Criar minha caixa agora';
+  }catch(e){ banner(t('errCreate',{m:e.message}),'erro'); }
+  b.disabled=false; b.textContent=t('createBtn');
 };
 $('#code-in').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#btn-open').click(); } });
 $('#btn-open').onclick=async()=>{
@@ -1151,9 +1550,9 @@ $('#cfg-save').onclick=async()=>{
   const pn=n=>NIVEIS.includes(n)?n:null;
   const cn=pn($('#cfg-coment-nivel').value), pg=pn($('#cfg-prog-nivel').value);
   const cfg={coment:!!cn, comentNivel:cn, prog:!!pg, progNivel:pg};
-  if(!boxRef){ S.cfg=cfg; renderAll(); toast('Sem conexão — modo demo não grava'); return; }
-  try{ await boxRef.child('cfg').set(cfg); S.cfg=cfg; renderAll(); toast('Configuração salva ✓ — o agente obedece no próximo checkpoint'); }
-  catch(e){ toast('Não consegui salvar: '+e.message); }
+  if(!boxRef){ S.cfg=cfg; renderAll(); toast(t('toastDemoNoSave')); return; }
+  try{ await boxRef.child('cfg').set(cfg); S.cfg=cfg; renderAll(); toast(t('toastCfgSaved')); }
+  catch(e){ toast(t('errSaveCfg',{m:e.message})); }
 };
 $('#tab-msg').onclick=()=>setTab('msg');
 $('#tab-prog').onclick=()=>setTab('prog');
@@ -1161,9 +1560,9 @@ $('#ren-close').onclick=()=>{ $('#m-ren').hidden=true; };
 $('#ren-save').onclick=async()=>{
   const n=sanitizeNome($('#ren-in').value);
   $('#m-ren').hidden=true;
-  if(!boxRef){ toast('Sem conexão — modo demo não grava'); return; }
-  try{ await boxRef.child('nome').set(n||null); S.nome=n; updateChip(); minhasAdd(S.code,n); renderAll(); toast(n?'Nome salvo ✓':'Nome removido ✓'); }
-  catch(e){ toast('Não consegui salvar o nome: '+e.message); }
+  if(!boxRef){ toast(t('toastDemoNoSave')); return; }
+  try{ await boxRef.child('nome').set(n||null); S.nome=n; updateChip(); minhasAdd(S.code,n); renderAll(); toast(n?t('toastNameSaved'):t('toastNameRemoved')); }
+  catch(e){ toast(t('errSaveName',{m:e.message})); }
 };
 $('#ren-in').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#ren-save').click(); } });
 $('#btn-back').onclick=()=>{ showView('box'); renderAll(); try{ history.replaceState(null,'',boxUrl(S.code)); }catch(e){} };
@@ -1171,7 +1570,7 @@ window.addEventListener('hashchange',()=>{ if(!S.code) return; const t=location.
 $('#btn-agent').onclick=()=>{
   if(!S.code) return;
   $('#msg-out').value=buildAgentMsg(S.code);
-  $('#box-note').innerHTML=`Código da caixa: <b>${esc(S.code)}</b> · blocos (raw p/ agentes): <code>${esc(blocosUrl(S.code))}</code> · visto: <code>${esc(vistoUrl(S.code))}</code>`;
+  renderBoxNote();
   $('#m-agent').hidden=false;
 };
 $('#new-copy-link').onclick=()=>copyText($('#new-link').value);
@@ -1181,6 +1580,7 @@ window.startEdit=startEdit; window.cancelEdit=cancelEdit; window.saveEdit=saveEd
 
 /* ============ boot ============ */
 async function boot(){
+  applyLang(LANG);
   const saved=store.get('caixa_tema');
   let pref='light';
   try{ pref = saved || (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')||'light'; }catch(e){}
@@ -1192,7 +1592,8 @@ async function boot(){
     try{ await openBox(c,{hash:location.hash}); }
     catch(e){ showView('home'); banner('⚠️ '+e.message,'erro'); }
   } else showView('home');
-  if(!ok&&!c) banner('🟡 Sem conexão com o banco aqui — ao abrir uma caixa entrará em modo demonstração. No site publicado, tudo funciona.','erro');
+  if(!ok&&!c) banner(t('bootNoDbBanner'),'erro','bootNoDbBanner');
+  if(!store.get('caixa-agente-lang')) abrirPicker();   /* first open only; English pre-selected */
 }
 boot();
 </script>

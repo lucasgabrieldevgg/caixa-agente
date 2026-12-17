@@ -20,8 +20,9 @@ function ok(cond, nome) {
   else { fail++; console.log('  ✗ FALHOU: ' + nome); }
 }
 
-function carregar() {
-  const dom = new JSDOM(htmlSemScript, { url: 'https://lucasgabrieldevgg.github.io/caixa-agente/', runScripts: 'outside-only' });
+function carregar(langSalva) {
+  const dom = new JSDOM(htmlSemScript, { url: 'https://lucsdevgg.github.io/caixa-agente/', runScripts: 'outside-only' });
+  if (langSalva) dom.window.localStorage.setItem('caixa-agente-lang', langSalva);
   dom.window.eval(scripts + `
     ;globalThis.__X = {
       parseBlocks, parseSeenLine, blocosContent, normalizeCode, fmtCode,
@@ -30,6 +31,9 @@ function carregar() {
       enterDemo, renderBlocks, renderTerminal, renderAll, applyTheme, applyVal,
       ttlDe, expiraInfo, sanitizeNome, minhasGet, minhasAdd, minhasRm, updateChip,
       parseProg, progContent, cfgUrl, comentUrl, progUrl, setTab, renderProg, PROG_HEADER,
+      applyLang, setLang, abrirPicker, fecharPicker, t, nivelLabel,
+      initCaixa, transacaoExcluir, expirada,
+      get LANG(){ return LANG; },
       get cfg(){ return S.cfg; }, set cfg(v){ S.cfg = v; },
       get coment(){ return S.coment; }, set coment(v){ S.coment = v; },
       get prog(){ return S.prog; }, set prog(v){ S.prog = v; },
@@ -75,9 +79,9 @@ function carregar() {
     const w = carregar().window, X = w.__X;
     const inst = X.buildInstructions('8MZP-6JDW');
     ok(inst.includes('/boxes/8MZP-6JDW/blocos.json') && inst.includes('/boxes/8MZP-6JDW/visto.json'), 'endereços blocos+visto presentes');
-    ok(inst.includes('CHECKPOINT FINAL') && inst.includes('CANCELAR'), 'regras de checkpoint e cancelamento presentes');
+    ok(inst.includes('MANDATORY FINAL CHECKPOINT') && inst.includes('CANCELAR'), 'regras de checkpoint e cancelamento presentes (EN)');
     ok(inst.includes('curl -X PUT') && inst.includes('-d "N"'), 'instrução de PUT do visto presente');
-    ok(inst.includes('#N | data hora | texto'), 'formato dos blocos documentado');
+    ok(inst.includes('#N | date time | text'), 'formato dos blocos documentado (EN)');
     const msg = X.buildAgentMsg('8MZP-6JDW');
     ok((msg.match(/blocos\.json|visto\.json/g) || []).length >= 2, 'mensagem pronta leva os 2 endereços json');
   }
@@ -91,15 +95,15 @@ function carregar() {
     X.code = 'TEST-1234';
     X.renderBlocks();
     const badges = [...d.querySelectorAll('#blocks .badge')].map(b => b.textContent.trim());
-    ok(badges.filter(t => t.includes('NOVO')).length === 2, '2 badges NOVO (blocos 3 e 4)');
-    ok(badges.filter(t => t.includes('VISTO')).length === 2, '2 badges VISTO (blocos 1 e 2)');
-    ok(d.getElementById('pending').textContent.includes('aguardando'), 'placar mostra pendências');
-    ok([...d.querySelectorAll('#blocks .acts button')].some(b => b.textContent.includes('Visto')), 'botão ✓ Visto existe nos não-vistos');
+    ok(badges.filter(t => t.includes('NEW')).length === 2, '2 badges NEW (blocos 3 e 4)');
+    ok(badges.filter(t => t.includes('SEEN')).length === 2, '2 badges SEEN (blocos 1 e 2)');
+    ok(d.getElementById('pending').textContent.includes('waiting for the agent'), 'placar mostra pendências (EN)');
+    ok([...d.querySelectorAll('#blocks .acts button')].some(b => b.textContent.includes('Seen')), 'botão ✓ Seen existe nos não-vistos');
     X.renderTerminal();
     const term = d.getElementById('term-out').textContent;
-    ok(term.includes('STATUS AO VIVO') && term.includes('TEST-1234'), 'terminal mostra o status ao vivo com o código');
-    ok(term.includes('◀── pendente'), 'terminal aponta o próximo pendente');
-    ok(term.includes('CHECKPOINT FINAL'), 'terminal embute o protocolo completo');
+    ok(term.includes('LIVE STATUS') && term.includes('TEST-1234'), 'terminal mostra o status ao vivo com o código (EN)');
+    ok(term.includes('◀── pending'), 'terminal aponta o próximo pendente (EN)');
+    ok(term.includes('MANDATORY FINAL CHECKPOINT'), 'terminal embute o protocolo completo (EN)');
   }
 
   console.log('— 🎨 TEMA E SEGURANÇA —');
@@ -121,7 +125,7 @@ function carregar() {
     ok(X.expiraInfo({ criado: agora - 48 * 3600e3, ttlHoras: 168 }, agora).txt === '5d 00h', 'contagem em dias (5d 00h)');
     ok(X.expiraInfo({ criado: agora - 3600e3, ttlHoras: 24 }, agora).txt === '23h 00min', 'contagem em horas (23h 00min)');
     ok(X.expiraInfo({ criado: agora - 90 * 60e3, ttlHoras: 2 }, agora).txt === '30min', 'contagem em minutos');
-    ok(X.expiraInfo({ criado: agora - 200 * 3600e3, ttlHoras: 24 }, agora).txt === 'expirada', 'prazo vencido = expirada');
+    ok(X.expiraInfo({ criado: agora - 200 * 3600e3, ttlHoras: 24 }, agora).txt === 'expired', 'prazo vencido = expired (EN)');
     ok(X.sanitizeNome('  Um \u0000 nome\tcom   espaços  ') === 'Um nome com espaços', 'sanitizeNome limpa lixo e espaços');
     ok(X.sanitizeNome('x'.repeat(50)).length === 40, 'sanitizeNome corta em 40');
     w.localStorage.clear();
@@ -134,14 +138,14 @@ function carregar() {
     X.minhasRm('ZZZZ-1111');
     ok(X.minhasGet().length === 5 && !X.minhasGet().some(x => x.c === 'ZZZZ-1111'), 'minhasRm remove só a caixa certa');
     X.nome = 'Projeto site'; X.code = 'TEST-1234'; X.updateChip();
-    ok(d.getElementById('codechip').textContent === 'Projeto site · caixa TEST-1234', 'chip mostra NOME · código');
+    ok(d.getElementById('codechip').textContent === 'Projeto site · box TEST-1234', 'chip mostra NOME · código (EN)');
     X.nome = ''; X.updateChip();
-    ok(d.getElementById('codechip').textContent === 'caixa TEST-1234', 'sem nome, chip mostra só o código');
+    ok(d.getElementById('codechip').textContent === 'box TEST-1234', 'sem nome, chip mostra só o código (EN)');
     X.nome = 'Projeto site'; X.criado = agora - 3600e3; X.ttl = 48;
     X.renderTerminal();
     const term = d.getElementById('term-out').textContent;
-    ok(/expira: 1d 2[23]h · prazo 48h/.test(term), 'terminal mostra expira + prazo escolhido');
-    ok(term.includes('caixa: Projeto site · TEST-1234'), 'terminal mostra o nome da caixa');
+    ok(/expires: 1d 2[23]h · window 48h/.test(term), 'terminal mostra expira + prazo escolhido (EN)');
+    ok(term.includes('box: Projeto site · TEST-1234'), 'terminal mostra o nome da caixa (EN)');
     ok(d.getElementById('btn-back') && !d.getElementById('btn-back').hidden, 'terminal tem botão ← voltar para o painel');
     w.localStorage.clear();
   }
@@ -182,7 +186,7 @@ function carregar() {
     ok(inst.includes('/cfg.json') && inst.includes('/coment/N.json') && inst.includes('/progresso.json'), 'protocolo documenta os 3 endereços dos extras');
     ok(inst.includes('comentNivel') && inst.includes('progNivel'), 'protocolo: níveis independentes por extra');
     ok(inst.includes('EXTRAS') && inst.includes('simples') && inst.includes('medio') && inst.includes('completo'), 'protocolo explica os extras e os 3 níveis');
-    ok(inst.includes('INDISPONÍVEL'), 'protocolo: cfg vazia/flag falsa = não usar');
+    ok(inst.includes('UNAVAILABLE'), 'protocolo: cfg vazia/flag falsa = não usar (EN)');
     const msg = X.buildAgentMsg('ABCD-1234');
     ok(!msg.includes('cfg.json') && !msg.includes('progresso'), 'mensagem inicial continua mínima (extras moram no protocolo)');
   }
@@ -193,16 +197,16 @@ function carregar() {
     const w = dom.window, d = w.document, X = w.__X;
     X.enterDemo();
     ok(X.cfg.coment === true && X.cfg.prog === true, 'demo nasce com extras ligados');
-    ok(X.coment['2'] && X.coment['2'].includes('verde-fósforo'), 'demo tem comentário do agente no bloco 2');
+    ok(X.coment['2'] && X.coment['2'].includes('phosphor green'), 'demo tem comentário do agente no bloco 2 (EN)');
     ok(X.prog.length === 2, 'demo tem 2 atualizações de acompanhamento');
     X.code = 'TEST-1234';
     X.renderBlocks();
-    ok(d.querySelector('#blocks .agcom') && d.querySelector('#blocks .agcom').textContent.includes('agente:'), 'comentário 💬 aparece colado no bloco');
+    ok(d.querySelector('#blocks .agcom') && d.querySelector('#blocks .agcom').textContent.includes('agent:'), 'comentário 💬 aparece colado no bloco (EN)');
     ok(!d.querySelector('#blocks .bloco:nth-child(1) .agcom'), 'bloco SEM comentário não ganha agcom');
     X.renderProg();
-    ok(d.getElementById('prog-estado').textContent.includes('atualizaç'), 'estado do acompanhamento mostra contagem');
+    ok(d.getElementById('prog-estado').textContent.includes('updates'), 'estado do acompanhamento mostra contagem (EN)');
     const pbs = [...d.querySelectorAll('#prog-lista .pb')].map(x => x.textContent);
-    ok(pbs.includes('médio') && pbs.includes('simples'), 'badges de nível renderizam');
+    ok(pbs.includes('medium') && pbs.includes('simple'), 'badges de nível renderizam (EN, valores internos intactos)');
     const ids = [...d.querySelectorAll('#prog-lista .idchip')].map(x => x.textContent);
     ok(ids[0] === '#2' && ids[1] === '#1', 'mais recente primeiro');
     ok(d.getElementById('tab-msg') && d.getElementById('tab-prog'), 'abas Mensagens/Acompanhamento existem');
@@ -213,17 +217,17 @@ function carregar() {
     ok(d.getElementById('tab-mensagens').hidden === false && d.getElementById('tab-acomp').hidden === true, 'setTab(msg) volta');
     X.cfg = { coment: false, comentNivel: null, prog: false, progNivel: null };
     X.renderProg();
-    ok(d.getElementById('prog-estado').textContent.includes('desligado'), 'desligado mostra instrução pra ligar no ⚙️');
-    ok(d.getElementById('prog-nivel').textContent === 'desativado' && d.getElementById('prog-badge').className.includes('desativado'), 'badge da aba mostra nível "desativado" quando off');
+    ok(d.getElementById('prog-estado').textContent.includes('off — turn it on'), 'desligado mostra instrução pra ligar no ⚙️ (EN)');
+    ok(d.getElementById('prog-nivel').textContent === 'off' && d.getElementById('prog-badge').className.includes('desativado'), 'badge mostra "off" (EN) mantendo a classe interna desativado');
     X.cfg = { coment: true, comentNivel: 'simples', prog: true, progNivel: 'completo' };
     X.renderProg();
-    ok(d.getElementById('prog-nivel').textContent === 'completo', 'badge mostra o nível do ACOMPANHAMENTO');
+    ok(d.getElementById('prog-nivel').textContent === 'full', 'badge mostra o nível do ACOMPANHAMENTO (EN)');
     X.renderTerminal();
     const tex = d.getElementById('term-out').textContent;
-    ok(tex.includes('extras: coment simples · prog completo'), 'terminal mostra nível de CADA extra');
+    ok(tex.includes('extras: comment simple · progress full'), 'terminal mostra nível de CADA extra (EN)');
     X.cfg = { coment: false, comentNivel: null, prog: false, progNivel: null };
     X.renderTerminal();
-    ok(d.getElementById('term-out').textContent.includes('extras: coment desativado · prog desativado'), 'terminal mostra "desativado" quando off');
+    ok(d.getElementById('term-out').textContent.includes('extras: comment off · progress off'), 'terminal mostra "off" quando desligado (EN)');
     ok(d.getElementById('cfg-coment-nivel') && d.getElementById('cfg-prog-nivel'), 'modal de configurações completo (2 selects independentes)');
     ok([...d.getElementById('cfg-coment-nivel').options].some(o => o.value === 'desativado'), 'select tem a opção desativado');
     ok(d.getElementById('btn-cfg') && !d.getElementById('btn-cfg').hidden, 'botão ⚙️ configurações no rodapé');
@@ -247,7 +251,98 @@ function carregar() {
     ok(!/ghp_[A-Za-z0-9]{20,}|sk-or-v1-|sk-ant-|vcp_[A-Za-z0-9]{20,}/.test(html), 'zero segredo real (ghp/sk/vcp)');
     ok(fs.existsSync(path.join(__dirname, '..', 'LICENSE')), 'LICENSE MIT presente');
     ok(fs.existsSync(path.join(__dirname, '..', '.github', 'workflows', 'limpeza.yml')), 'workflow de limpeza de caixas preservado');
+    const wf = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'limpeza.yml'), 'utf8');
+    ok(wf.includes('CAIXA_CODIGO: ${{ secrets.CAIXA_CODIGO }}'), 'workflow passa o secret CAIXA_CODIGO (valor é do dono, nunca no repo)');
+    ok(html.includes('caixa-agente-default-rtdb.firebaseio.com'), 'nome Firebase caixa-agente-default-rtdb preservado');
+    ok(!html.includes('lucasgabrieldevgg'), 'zero oldname lucasgabrieldevgg no app');
     ok(/TTL_DIAS=7/.test(html), 'TTL de 7 dias preservado');
+  }
+
+
+  console.log('— 🌐 I18N: EN default, picker, persistência, zero PT visível —');
+  {
+    const dom = carregar();
+    const w = dom.window, d = w.document, X = w.__X;
+    ok(X.LANG === 'en' && d.documentElement.lang === 'en', 'default sem storage = English (html lang=en)');
+    ok(d.title === 'Agent Inbox', 'título EN por padrão');
+    ok(d.getElementById('m-lang').hidden === false, 'picker aparece na primeira abertura');
+    const opts = [...d.querySelectorAll('.lang-opt')];
+    ok(opts[0].dataset.lang === 'en' && opts[0].getAttribute('aria-checked') === 'true', 'English pré-selecionado no picker');
+    ok(opts[1].textContent.includes('Português (BR)'), 'opção pt-BR no próprio idioma');
+    X.fecharPicker();
+    ok(d.getElementById('m-lang').hidden === true && w.localStorage.getItem('caixa-agente-lang') === 'en', 'fechar sem escolher = English, persistido');
+    const bl = d.getElementById('btn-lang');
+    ok(!!bl && bl.closest('header') && bl.parentElement.classList.contains('hbtns'), 'botão de idioma no header, em fluxo normal');
+    ok(!/#btn-lang\{[^}]*position:absolute/.test(html), 'botão de idioma nunca absoluto sobre logo/botões');
+    ok(bl.getAttribute('aria-label') === 'Change language' && d.getElementById('lang-cur').textContent === 'EN', 'aria do botão de idioma em EN');
+    // zero PT visível em EN (home + painel demo; picker fora — nome nativo é permitido)
+    X.enterDemo(); X.code = 'TEST-1234'; X.renderBlocks(); X.renderProg();
+    const clone = d.body.cloneNode(true);
+    clone.querySelector('#m-lang').remove();
+    clone.querySelectorAll('script,style').forEach(e => e.remove());
+    clone.querySelector('#view-terminal').remove(); // protocolo: valores internos simples/medio/blocos/visto são dados, não UI
+    const visivel = clone.textContent;
+    const ptWords = ['caixa','agente','mensagens','aguardando','configurações','acompanhamento','criar minha','suas caixas','como funciona','expirada','desativado','médio','renomear','excluir esta','voltar para','copiar mensagem','já tenho','apagar automaticamente','nível:','visto','bloco(s)'];
+    const achadas = ptWords.filter(pw => visivel.toLowerCase().includes(pw));
+    ok(achadas.length === 0, 'zero string PT visível em EN' + (achadas.length ? ' (achou: ' + achadas.join(', ') + ')' : ''));
+    const attrs = [...d.querySelectorAll('[title],[aria-label],[placeholder]')]
+      .filter(e => !e.closest('#m-lang') && !e.closest('#view-terminal'))
+      .map(e => [e.getAttribute('title'), e.getAttribute('aria-label'), e.getAttribute('placeholder')].join(' ')).join(' ').toLowerCase();
+    ok(!/caixa|agente|mensagem|configura|renomear|excluir|recarregar|alternar|código/.test(attrs), 'title/aria/placeholder em EN');
+    // troca pra pt-BR completa e volta
+    X.setLang('pt-BR');
+    ok(d.documentElement.lang === 'pt-BR' && d.title === 'Caixa de Entrada do Agente', 'pt-BR: html lang + título acompanham');
+    ok(w.localStorage.getItem('caixa-agente-lang') === 'pt-BR', 'escolha persiste em caixa-agente-lang');
+    ok(d.querySelector('.hero .big').textContent.includes('Sua caixa de entrada'), 'pt-BR: hero traduzido');
+    ok(bl.getAttribute('aria-label') === 'Trocar idioma' && d.getElementById('lang-cur').textContent === 'PT', 'pt-BR: aria/botão acompanham');
+    ok(d.getElementById('btn-create').textContent.includes('Criar minha caixa'), 'pt-BR: botão criar traduzido');
+    X.setLang('en');
+    ok(d.documentElement.lang === 'en' && d.querySelector('.hero .big').textContent.includes('Your inbox'), 'volta pra EN sem reload');
+    // chaves de dados preservadas
+    ok(html.includes("'caixa_minhas'") && html.includes("'caixa_tema'") && html.includes("'caixa-agente-lang'"), 'chaves caixa_minhas/caixa_tema preservadas + caixa-agente-lang nova');
+    const vals = [...d.getElementById('cfg-coment-nivel').options].map(o => o.value);
+    ok(JSON.stringify(vals) === JSON.stringify(['desativado','simples','medio','completo']), 'valores internos de nível intactos (dados salvos)');
+  }
+  {
+    const dom = carregar('pt-BR');
+    const d = dom.window.document, X = dom.window.__X;
+    ok(X.LANG === 'pt-BR' && d.documentElement.lang === 'pt-BR', 'escolha salva pt-BR abre direto em pt-BR');
+    ok(d.getElementById('m-lang').hidden === true, 'picker NÃO reaparece com escolha salva');
+  }
+
+  console.log('— 🗑️⏳ EXCLUSÃO/TTL isolados (caixa descartável + relógio falso, sem tocar caixas reais) —');
+  {
+    const w = carregar().window, X = w.__X;
+    const t0 = 1759450000000; // relógio falso fixo
+    // criar → excluir com visto=0
+    const loja = {};
+    loja['TEST-DESC'] = X.initCaixa('descartável', 1, { comentNivel: 'medio', progNivel: null }, t0);
+    ok(loja['TEST-DESC'].visto === 0 && loja['TEST-DESC'].criado === t0 && loja['TEST-DESC'].ttlHoras === 1, 'caixa descartável criada (visto=0, relógio falso)');
+    const del = X.transacaoExcluir(loja['TEST-DESC']);
+    ok(del === null, 'excluir com visto=0: transação devolve null (apaga o nó)');
+    if (del === null) delete loja['TEST-DESC'];
+    ok(!('TEST-DESC' in loja), 'caixa descartável sumiu da loja isolada');
+    // visto>0 bloqueia
+    const vista = X.initCaixa('vista', 24, {}, t0); vista.visto = 2;
+    ok(X.transacaoExcluir(vista) === undefined && vista.visto === 2, 'visto>0 bloqueia a exclusão (undefined = aborta, caixa intacta)');
+    // TTL curto expira (e antes do prazo, não)
+    const curta = X.initCaixa('curta', 1, {}, t0);
+    ok(X.expirada(curta, t0 + 30 * 60000) === false, 'TTL 1h: 30min depois ainda viva');
+    ok(X.expirada(curta, t0 + 61 * 60000) === true, 'TTL 1h: 61min depois expirada');
+    // permanente nunca apaga
+    const perm = { ...X.initCaixa('perm', 1, {}, t0 - 999 * 86400000), permanente: true };
+    ok(X.expirada(perm, t0 + 999 * 86400000) === false, 'permanente (flag) nunca expira, nem ~3 anos depois');
+    // núcleo da limpeza diária, mesmo relógio falso
+    const { selecionarVencidas } = await import(require('url').pathToFileURL(path.join(__dirname, '..', 'scripts', 'limpeza-core.mjs')).href);
+    const vencidas = selecionarVencidas({
+      'VENC-IDA1': { criado: t0 - 2 * 3600000, ttlHoras: 1 },
+      'VIVA-0001': { criado: t0, ttlHoras: 24 },
+      'PERM-FLAG': { criado: t0 - 999 * 86400000, ttlHoras: 1, permanente: true },
+      'PERM-CODE': { criado: t0 - 999 * 86400000, ttlHoras: 1 },
+      'SEM-PRAZO': { criado: t0 - 8 * 86400000 },
+      'SEM-CRIAD': { ttlHoras: 1 },
+    }, { agora: t0, ttlDias: 7, codigoPermanente: 'PERM-CODE' });
+    ok(JSON.stringify(vencidas) === JSON.stringify(['VENC-IDA1', 'SEM-PRAZO']), 'limpeza: só vencidas de verdade (permanente por flag e por código fora, viva fora)');
   }
 
   console.log(`\n═══ RESULTADO: ${pass} ✓ · ${fail} ✗ ═══`);

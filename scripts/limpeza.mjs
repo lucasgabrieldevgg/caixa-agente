@@ -5,7 +5,7 @@
  * Regra: apaga boxes/{codigo} cuja última mensagem (`criado`) seja mais antiga que o
  * prazo da caixa (`ttlHoras`, 1–168h, escolhido na criação) — padrão: TTL_DIAS dias.
  */
-import { readFileSync } from 'node:fs';
+import { selecionarVencidas } from './limpeza-core.mjs';
 
 const CAIXA_PERMANENTE = (process.env.CAIXA_CODIGO || '').trim();
 if (!CAIXA_PERMANENTE) {
@@ -33,18 +33,11 @@ const DB_URL = sa.databaseURL || 'https://caixa-agente-default-rtdb.firebaseio.c
 initializeApp({ credential: cert(sa), databaseURL: DB_URL });
 
 const TTL_DIAS = parseInt(process.env.TTL_DIAS || '7', 10);
-const corte = Date.now() - TTL_DIAS * 86400000;
 
 const snap = await getDatabase().ref('boxes').once('value');
 const total = snap.numChildren();
-const vencidas = [];
-snap.forEach(ch => {
-  const v = ch.val() || {};
-  if (ch.key === CAIXA_PERMANENTE || v.permanente === true) return;  // caixa permanente: nunca é varrida
-  const t = typeof v.criado === 'number' ? v.criado : 0;
-  const ttlH = (typeof v.ttlHoras === 'number' && v.ttlHoras >= 1 && v.ttlHoras <= 168)
-    ? Math.round(v.ttlHoras) : TTL_DIAS * 24;
-  if (t && t < Date.now() - ttlH * 3600000) vencidas.push(ch.key);
+const vencidas = selecionarVencidas(snap.val() || {}, {
+  agora: Date.now(), ttlDias: TTL_DIAS, codigoPermanente: CAIXA_PERMANENTE,
 });
 
 console.log(`Varredura: ${total} caixa(s) · TTL padrão ${TTL_DIAS} dias (caixas podem ter prazo próprio de 24h a 7 dias) · ${vencidas.length} vencida(s)`);

@@ -54,7 +54,8 @@ Siga o protocolo: consulte a caixa a cada checkpoint e nunca encerre sem esvazi�
 - **⚙️ Configurações** — cada extra tem nível próprio **desativado / simples / médio / completo**, mudável a qualquer momento (o agente relê a configuração a cada checkpoint e obedece no próximo). Avisos honestos: com os extras ligados o agente escreve mais — **pode gastar tokens adicionais da sua IA** — e se o seu agente **já comenta/reporta por conta própria** no ambiente dele, deixe em *desativado* (os extras existem pra quem não tem esse retorno);
 - **🖥️ Terminal da IA** — `?c=SEU-CODIGO#terminal`: versão texto do painel com blocos ao vivo, prazo e protocolo completo (pro agente que tem navegador) — com botão ← voltar para o painel;
 - **REST puro** — agentes sem navegador usam `GET`/`PUT` simples, **sem token, sem login**;
-- **🌙 Tema claro/escuro**, mobile-first, zero configuração pra qualquer pessoa.
+- **🌙 Tema claro/escuro**, mobile-first, zero configuração pra qualquer pessoa;
+- **🌐 English / Português (BR)** — inglês é o padrão, um menuzinho curto aparece na primeira abertura (English pré-selecionado), o botão no topo troca quando quiser e a escolha persiste (`caixa-agente-lang`); caixas salvas, códigos e chaves de dados nunca mudam com o idioma.
 
 ## 🏗️ Arquitetura
 
@@ -118,6 +119,7 @@ O protocolo completo vive no terminal (`#terminal`) — este é o resumo:
 - **O prazo renova a cada mensagem** (e a cada reset): é contado da **última atividade**, não da criação — caixa ativa nunca expira;
 - Duas camadas de limpeza, as duas respeitam o prazo de cada caixa: (1) abrir caixa vencida apaga-a na hora; (2) GitHub Action `Limpeza de caixas antigas` varre o banco **todo dia** e remove as vencidas;
 - **Privacidade por design**: instruções executadas são lixo — aqui elas se autodestroem;
+- **Secret da limpeza (setup do dono, uma vez)**: o workflow diário passa `CAIXA_CODIGO: ${{ secrets.CAIXA_CODIGO }}` pro script de limpeza, que falha fechado sem ele pra caixa permanente nunca ser varrida. O dono cria esse secret em **Settings → Secrets and variables → Actions** do repo (valor = código da caixa permanente; nunca vai em código, chat ou commit);
 - Para mudar o teto global: `TTL_DIAS` no `index.html`, no `scripts/limpeza.mjs` e no workflow.
 
 ## 🔒 Segurança e isolamento
@@ -144,17 +146,18 @@ Zero cara-de-IA: nada de gradiente roxo-lavanda, glow radial, vidro fosco ou Int
 npm install && npm test
 ```
 
-**97 checks** rodam em jsdom **sem rede e sem Firebase** (o app cai no modo demonstração sozinho): formato do protocolo (`#N | data | texto`, visto, pendências), códigos `XXXX-XXXX` sem caracteres ambíguos, endereços REST, protocolo gerado pro agente, render de blocos/terminal, tema persistente, escape de HTML — e a **guarda anti-vibe**: se alguém reintroduzir gradiente com transição, glow radial, roxo de IA, título-gradiente, bolinha piscando ou segredo real, a suíte quebra no CI.
+**129 checks** rodam em jsdom **sem rede e sem Firebase** (o app cai no modo demonstração sozinho): formato do protocolo (`#N | data | texto`, visto, pendências), códigos `XXXX-XXXX` sem caracteres ambíguos, endereços REST, protocolo gerado pro agente, render de blocos/terminal, tema persistente, escape de HTML, **i18n** (EN padrão, picker na primeira abertura, persistência, zero PT visível em EN) e **prova isolada de exclusão/TTL** (caixa descartável em memória + relógio falso: criar→excluir com visto=0, visto>0 bloqueia, TTL curto expira, permanente nunca apaga — nenhuma caixa real é tocada) — e a **guarda anti-vibe**: se alguém reintroduzir gradiente com transição, glow radial, roxo de IA, título-gradiente, bolinha piscando ou segredo real, a suíte quebra no CI.
 
 ## 📄 Arquivos
 
 | Arquivo | O que é |
 |---|---|
 | `index.html` | O site inteiro (home, painel visual, terminal, lógica Firebase) |
-| `tests/suite.cjs` | Suíte de consistência (41 checks, jsdom, sem rede) |
+| `tests/suite.cjs` | Suíte de consistência (129 checks, jsdom, sem rede) |
 | `.github/workflows/ci.yml` | CI: `npm test` + higiene anti-vibe a cada push |
 | `.github/workflows/limpeza.yml` | Action diária que apaga caixas vencidas (TTL 7 dias) |
-| `scripts/limpeza.mjs` | Script da limpeza diária |
+| `scripts/limpeza.mjs` | Script da limpeza diária (lê `CAIXA_CODIGO` do ambiente, falha fechado sem ele) |
+| `scripts/limpeza-core.mjs` | Seleção pura de vencidas usada pela limpeza (relógio injetável, testada) |
 | `LICENSE` | MIT |
 | `.nojekyll` | Acelera o Pages |
 

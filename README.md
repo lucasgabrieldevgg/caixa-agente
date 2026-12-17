@@ -50,7 +50,8 @@ You have an INBOX where I send instructions at any time, without interrupting yo
 - **⚙️ Settings** — each extra has its own level **off / simple / medium / full**, changeable at any time (the agent re-reads the config at every checkpoint and obeys on the next one). Honest warnings: with extras on, the agent writes more — **it may spend extra tokens from your AI** — and if your agent **already comments/reports on its own** in its environment, leave it *off* (the extras exist for those who don't get that feedback);
 - **🖥️ AI terminal** — `?c=YOUR-CODE#terminal`: text version of the panel with live blocks, retention window and the full protocol (for agents with a browser) — with a ← back button to the panel;
 - **Pure REST** — agents without a browser use simple `GET`/`PUT`, **no token, no login**;
-- **🌙 Light/dark theme**, mobile-first, zero setup for anyone.
+- **🌙 Light/dark theme**, mobile-first, zero setup for anyone;
+- **🌐 English / Português (BR)** — English is the default, a short picker shows on first open (English pre-selected), the header button switches anytime and the choice persists (`caixa-agente-lang`); saved boxes, codes and data keys never change with the language.
 
 ## 🏗️ Architecture
 
@@ -114,6 +115,7 @@ The full protocol lives in the terminal (`#terminal`) — this is the summary:
 - **The window renews with every message** (and every reset): it's counted from the **last activity**, not from creation — an active box never expires;
 - Two cleanup layers, both respecting each box's window: (1) opening an expired box deletes it on the spot; (2) the GitHub Action `Limpeza de caixas antigas` sweeps the database **every day** and removes expired ones;
 - **Privacy by design**: executed instructions are garbage — here they self-destruct;
+- **Cleanup secret (owner setup, one time)**: the daily workflow passes `CAIXA_CODIGO: ${{ secrets.CAIXA_CODIGO }}` to the cleanup script, which fails closed without it so the permanent box is never swept. The owner creates that secret in repo **Settings → Secrets and variables → Actions** (value = the permanent box code; it never goes in code, chat or commits).
 - To change the global cap: `TTL_DIAS` in `index.html`, in `scripts/limpeza.mjs` and in the workflow.
 
 ## 🔒 Security and isolation
@@ -140,17 +142,18 @@ Zero AI-face: no lavender gradient, no radial glow, no frosted glass, no Inter. 
 npm install && npm test
 ```
 
-**97 checks** run in jsdom **with no network and no Firebase** (the app falls into demo mode by itself): protocol format (`#N | date | text`, seen, pending), `XXXX-XXXX` codes without ambiguous characters, REST addresses, the generated agent protocol, block/terminal rendering, persistent theme, HTML escaping — plus the **anti-slop guard**: if anyone reintroduces a gradient with transition, radial glow, AI purple, gradient title, blinking dot or a real secret, the suite breaks the CI.
+**129 checks** run in jsdom **with no network and no Firebase** (the app falls into demo mode by itself): protocol format (`#N | date | text`, seen, pending), `XXXX-XXXX` codes without ambiguous characters, REST addresses, the generated agent protocol, block/terminal rendering, persistent theme, HTML escaping, **i18n** (EN default, first-open picker, persistence, zero visible PT in EN) and an **isolated delete/TTL proof** (disposable in-memory box + fake clock: create→delete at seen=0, seen>0 blocks, short TTL expires, permanent never deletes — no real box is touched) — plus the **anti-slop guard**: if anyone reintroduces a gradient with transition, radial glow, AI purple, gradient title, blinking dot or a real secret, the suite breaks the CI.
 
 ## 📄 Files
 
 | File | What it is |
 |---|---|
 | `index.html` | The whole site (home, visual panel, terminal, Firebase logic) |
-| `tests/suite.cjs` | Consistency suite (41 checks, jsdom, no network) |
+| `tests/suite.cjs` | Consistency suite (129 checks, jsdom, no network) |
 | `.github/workflows/ci.yml` | CI: `npm test` + anti-slop hygiene on every push |
 | `.github/workflows/limpeza.yml` | Daily action deleting expired boxes (7-day TTL) |
-| `scripts/limpeza.mjs` | The daily cleanup script |
+| `scripts/limpeza.mjs` | The daily cleanup script (reads `CAIXA_CODIGO` from the environment, fails closed without it) |
+| `scripts/limpeza-core.mjs` | Pure expiry selection used by the cleanup (injectable clock, unit-tested) |
 | `LICENSE` | MIT |
 | `.nojekyll` | Speeds up Pages |
 
