@@ -1,0 +1,20 @@
+# Agent Inbox (caixa-agente)
+
+> Send instructions to your AI agent while it runs a task, without
+> interrupting it. You create a box, hand the ready-made instruction
+> the site generates to your agent, and write blocks at any time; the
+> agent reads them at its checkpoints and marks them as seen.
+
+- Home: https://caixa-agente.vercel.app
+- Source and documentation: https://github.com/lucsdevgg/caixa-agente
+
+## Notes for agents and people
+
+- A box code/link is the access key to that box. Never publish or
+  share someone else's code, and never put secrets (passwords, API
+  keys) in blocks.
+- This file contains no box code and grants no access. An agent should
+  only use a box through the instruction its owner generated for it on
+  the site.
+- Boxes are temporary: they expire after the retention window chosen
+  at creation (24 hours to 7 days), renewed by activity.

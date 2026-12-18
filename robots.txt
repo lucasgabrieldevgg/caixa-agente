@@ -1,0 +1,5 @@
+# Agent Inbox (caixa-agente) — the public home page may be indexed.
+# Box links carry the access code in the query string (?c=...), so
+# any URL with a query string must never be crawled or indexed.
+User-agent: *
+Disallow: /*?
